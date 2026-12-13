@@ -12,10 +12,7 @@ criteria:
     - Acacias
     - Cornavin
     - Pâquis
-    - Servette
     - Grottes
-    - Petit-Saconnex
-    - Charmilles
   # Comme allowed_districts : seuls les types cochés ici sont acceptés (pas
   # l'inverse). Actuellement les 6 types existants = aucun filtrage effectif
   # (équivalent à "tout accepté", en attendant que le père restreigne).
@@ -27,7 +24,7 @@ criteria:
     - Industriel
     - Bureau
     - Local commercial
-  require_possible_changing_rooms: true
+  require_possible_changing_rooms: false
   changing_room_keywords:
     - vestiaire
     - vestiaires
