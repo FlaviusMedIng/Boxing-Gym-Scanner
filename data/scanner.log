@@ -36994,3 +36994,67 @@ Call log:
 2026-12-27 20:36:48,181 [INFO] netimmo returned 0 listings
 2026-12-27 20:36:49,317 [INFO] Run complete. Total scraped=177 | processed=177 | new=0 | changed=5
 2026-12-27 20:36:49,317 [INFO] No new matching listings (changed_listings=5, not notified).
+2026-12-29 00:34:59,630 [INFO] Running scraper: realadvisor
+2026-12-29 00:34:59,630 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/ville-geneve/commercial
+2026-12-29 00:35:01,858 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2026-12-29 00:35:01,858 [INFO] realadvisor returned 24 listings
+2026-12-29 00:35:01,858 [INFO] Running scraper: rosset
+2026-12-29 00:35:01,858 [INFO] [rosset] Fetching https://www.rosset.ch/louer
+2026-12-29 00:35:06,451 [INFO] [rosset] page 1: 3 annonces (3 nouvelles)
+2026-12-29 00:35:06,451 [INFO] rosset returned 3 listings
+2026-12-29 00:35:06,451 [INFO] Running scraper: pilet_renaud
+2026-12-29 00:35:06,731 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUFSQ0FERSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=
+2026-12-29 00:35:14,100 [INFO] [pilet_renaud] 11 liens a.item-link trouvés
+2026-12-29 00:35:14,104 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUFSQ0FERSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=: 11 annonces
+2026-12-29 00:35:14,104 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURFUE9UJnJvb21fbWluPTEmcm9vbV9tYXg9MTImcHJpY2VfbWF4PTg1MDAwMCZwcmljZV9taW49MTAwMDAmc3VyZmFjZV9taW49NSZzdXJmYWNlX21heD0xNTAwJm9yZGVyX2J5PWFzYw==
+2026-12-29 00:35:19,137 [INFO] [pilet_renaud] 11 liens a.item-link trouvés
+2026-12-29 00:35:19,140 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURFUE9UJnJvb21fbWluPTEmcm9vbV9tYXg9MTImcHJpY2VfbWF4PTg1MDAwMCZwcmljZV9taW49MTAwMDAmc3VyZmFjZV9taW49NSZzdXJmYWNlX21heD0xNTAwJm9yZGVyX2J5PWFzYw==: 0 annonces
+2026-12-29 00:35:19,166 [INFO] [pilet_renaud] 11 annonces trouvées au total
+2026-12-29 00:35:19,166 [INFO] pilet_renaud returned 11 listings
+2026-12-29 00:35:19,166 [INFO] Running scraper: immobilier_ch
+2026-12-29 00:35:19,166 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton
+2026-12-29 00:35:23,821 [INFO] [immobilier_ch] page 1: 22 annonces (22 nouvelles)
+2026-12-29 00:35:25,821 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-2
+2026-12-29 00:35:29,648 [INFO] [immobilier_ch] page 2: 20 annonces (20 nouvelles)
+2026-12-29 00:35:31,649 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-3
+2026-12-29 00:35:35,817 [INFO] [immobilier_ch] page 3: 18 annonces (18 nouvelles)
+2026-12-29 00:35:37,817 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-4
+2026-12-29 00:35:43,120 [INFO] [immobilier_ch] page 4: 19 annonces (19 nouvelles)
+2026-12-29 00:35:45,120 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-5
+2026-12-29 00:35:49,634 [INFO] [immobilier_ch] page 5: 20 annonces (20 nouvelles)
+2026-12-29 00:35:51,634 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-6
+2026-12-29 00:35:56,095 [INFO] [immobilier_ch] page 6: 18 annonces (16 nouvelles)
+2026-12-29 00:35:56,096 [INFO] immobilier_ch returned 115 listings
+2026-12-29 00:35:56,096 [INFO] Running scraper: acheter_louer
+2026-12-29 00:35:56,096 [INFO] [acheter_louer] Fetching https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html
+2026-12-29 00:37:26,398 [WARNING] [acheter_louer] Tentative 1 échouée sur https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html (Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html", waiting until "networkidle"
+), nouvel essai dans 3s
+2026-12-29 00:38:59,709 [WARNING] [acheter_louer] Tentative 2 échouée sur https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html (Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html", waiting until "networkidle"
+), nouvel essai dans 6s
+2026-12-29 00:40:36,026 [ERROR] [acheter_louer] Erreur sur https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html", waiting until "networkidle"
+
+2026-12-29 00:40:36,026 [INFO] acheter_louer returned 0 listings
+2026-12-29 00:40:36,026 [INFO] Running scraper: naef
+2026-12-29 00:40:36,026 [INFO] [naef] Fetching https://www.naef.ch/louer/surface-commerciales/geneve/geneve-ville/?sortingField=prix_desc&zoom=8
+2026-12-29 00:40:44,132 [INFO] [naef] page 1: 18 annonces (18 nouvelles)
+2026-12-29 00:40:44,132 [INFO] [naef] Fetching https://www.naef.ch/louer/depots/geneve/geneve-ville/?sortingField=prix_desc&zoom=8
+2026-12-29 00:40:51,570 [INFO] [naef] page 1: 8 annonces (8 nouvelles)
+2026-12-29 00:40:51,571 [INFO] naef returned 26 listings
+2026-12-29 00:40:51,571 [INFO] Running scraper: moservernet
+2026-12-29 00:40:51,571 [INFO] [moservernet] Fetching https://www.moservernet.ch/louer/arcades-geneve_ateliers-geneve_bureaux-geneve_surfaces-commerciales-geneve/
+2026-12-29 00:40:58,051 [INFO] [moservernet] page 1: 36 annonces (36 nouvelles)
+2026-12-29 00:40:58,051 [INFO] [moservernet] Fetching https://www.moservernet.ch/louer/depots-geneve/
+2026-12-29 00:41:03,661 [INFO] [moservernet] page 1: 0 annonces (0 nouvelles)
+2026-12-29 00:41:03,661 [INFO] moservernet returned 36 listings
+2026-12-29 00:41:03,661 [INFO] Running scraper: netimmo
+2026-12-29 00:41:03,661 [INFO] [netimmo] Fetching https://www.netimmo.ch/local-commercial-a-louer-ville-geneve
+2026-12-29 00:41:05,580 [INFO] [netimmo] page 1: 0 annonces (0 nouvelles)
+2026-12-29 00:41:05,580 [INFO] netimmo returned 0 listings
+2026-12-29 00:41:06,521 [INFO] Run complete. Total scraped=215 | processed=215 | new=0 | changed=12
+2026-12-29 00:41:06,521 [INFO] No new matching listings (changed_listings=12, not notified).
