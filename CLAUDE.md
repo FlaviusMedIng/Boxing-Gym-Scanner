@@ -32,7 +32,8 @@ streamlit run dashboard/app.py  # browse data/listings.db locally (all listings,
 python -m py_compile main.py scrapers/*.py utils/*.py storage/*.py filters/*.py scoring/*.py notifier/*.py dashboard/app.py scripts/*.py
 ```
 
-There is no unit test suite. Scrapers are validated by fetching the real site
+`python -m pytest tests` (no network) covers the silent-source alert and the
+parsing of flatfox/fti/gim, districts, duplicates, takeovers and score. The older scrapers have no tests; they are validated by fetching the real site
 live with Playwright and inspecting the actual HTML with BeautifulSoup before
 writing/fixing a selector — see "Debugging a scraper" below.
 
@@ -91,6 +92,9 @@ simplify it without re-testing against real pages:**
   priced per m²/month rather than per m²/year, and before this fix such
   listings silently got `price_chf = None`, invisible to the price filter
   and to the father).
+- Districts match as whole words (`mentions_district`), and "rive droite" /
+  "rive gauche" never count as the Rive district. `gym_filter` uses the same
+  function. Never go back to a substring match.
 - `detect_district` first matches known district names, then falls back to
   a small NPA (postal code) → district table, since many listings only give
   the postal code, never the district name in words. `DISTRICTS` was
@@ -146,6 +150,83 @@ commercial search would need driving the site's actual search form live
 (the quick location-input attempt failed — hit a hidden `price_from` field
 instead) rather than guessing another URL. Worth retrying with more time,
 not pursued further this pass given diminishing returns on this one site.
+
+**Status update 2027-01-01 (one real headless visit per site).** Now behind
+Cloudflare, so covered by the same rule as above: acheter-louer.ch (this, not
+`networkidle`, was the cause of its timeouts since 2026-08-28; disabled),
+lookmove.ch, tutti.ch, grange.ch. immostreet.ch: the Geneva-scoped URL is
+`/fr/louer/commerce-industrie/canton-geneve` (1810 results, loaded once in
+headless Chromium), but plain requests and even robots.txt now get the
+Cloudflare 403, so it is left out as a precaution (same SMG inventory). netimmo.ch redirects to the realadvisor.ch page we already scrape
+(disabled). petitesannonces.ch is readable but its robots.txt refuses
+collection bots by name: use its native e-mail alert, don't scrape it.
+
+**`scrapers/flatfox.py`** uses flatfox.ch's open JSON API (schema published at
+`https://flatfox.ch/api/v1/schema/`; its GTC say nothing about automated use,
+checked 2027-01-01). Flatfox belongs to SMG (homegate/immoscout24) and carries
+part of their inventory (`smg_id`), which makes it the legitimate way to that
+data. Its HTML pages ARE protected (DataDome, 403): never fetch them. If the
+API ever returns 403 or a challenge, disable the source. Structured fields
+win over text parsing; the description is deliberately kept out of
+`text_blob` because it often names other districts ("close to Rive"). `_monthly_rent` converts the common data-entry error "450
+CHF/month for 570 m²" (a CHF/m²/year price) below 2 CHF/m²/month.
+
+**`scrapers/regies.py`** (daudin, comptoir_immo, spg, bory, gerofinance, gpf,
+storabble): one small class per agency on top of `RegieScraper`. Lists often
+say only "Genève", so listings that pass rent and surface get their detail
+page opened (max 25 per site) to read the address. Still no postal code:
+`city_only=True`, kept like any other unknown value.
+
+**`utils/dedupe.py`**: two listings on DIFFERENT sites are one place when
+nothing contradicts (rent, surface, postal code, street and number) and there
+is proof: same street and number plus same rent or surface, or same rent AND
+surface at the same postal code. The duplicate is stored with `matches=0` and
+linked in the `duplicates` table (rebuilt each run); the page shows "Aussi
+sur". No proof, no merge, and never two listings of the same site.
+
+**`utils/nature.py`**: what the listing really offers. `is_not_a_room` (Regus /
+Spaces desks with a misleading surface, roof antennas, advertising windows)
+is rejected by `gym_filter`. `is_takeover` ("à remettre", "à céder"...) is
+kept, labelled "Commerce à reprendre" and loses 30 points: a takeover price
+comes on top of the rent. An unknown surface halves the rent points.
+
+**`utils/pricing.py`**: the one rule for money, applied to every source in
+`make_listing`: rent x 12 = surface x CHF/m2/year. Two known values give the
+third. immobilier.ch and comptoir-immo sometimes publish a per-m2 price as
+"CHF/mois" (595 m2 at "25 CHF/mois" is really 14'627): corrected only when the
+published per-m2 price or an impossible rent proves it. A contradiction that
+cannot be settled is labelled "Prix à vérifier", never guessed. The labels
+("Loyer calculé", "Surface calculée", "Prix à vérifier") are
+appended to `text_blob`, because a new column would reset the `listings`
+table. The page shows and sorts by CHF/m2/year. Rents exclude charges when the
+site says so.
+
+**`scrapers/regies2.py`** (dreamo, remicom, barnes, tournier, regiebrun,
+regisseurs, burger; 2027-01-01), plain requests. dreamo.ch is the Immomig
+portal (`?page=N` allowed, `/fr/a/` is not). `remicom_reprise` (businesses to
+take over) is written but disabled. tournier, regiebrun and regisseurs ask for
+a 10 s crawl delay (in config.yaml). Left out because robots.txt refuses
+Anthropic bots by name: bordier-schmidhauser.ch, privalia; refuses the search
+page: livit.
+
+**`scrapers/fti.py`, `scrapers/gim.py`**: static HTML fetched with `requests`
+(they override `_fetch_playwright`, since `use_playwright_for_dynamic_sites`
+turns Playwright on for everyone). FTI paginates with `?pg=N`. GIM parses its
+own surface because `parse_surface_m2` ignores anything under 20 m², and an
+unknown surface is never filtered out.
+
+**immobilier.ch is read in full for Geneva city + Carouge** since 2027-01-01
+(before: 6 of 45 canton pages, in an order that changes between runs, so
+listings flapped between active and removed). **realadvisor.ch** has one start
+URL per district because a page shows 24 listings and `?page=` is disallowed
+by its robots.txt (and has no effect).
+
+**Silent-source alert (`monitoring/source_health.py`)**: a broken scraper
+returns 0 listings without failing. `main.py` records each enabled source's
+count in the `source_health` table of `data/listings.db` (committed by every
+run, hence the state between GitHub Actions runs) and sends one
+Telegram/email alert per outage after `runtime.silent_source_runs` (3)
+consecutive zeros, only for a source that has produced listings before.
 
 **`scrapers/moservernet.py` gotcha:** the listing page's static HTML
 contains real, server-rendered listing cards (`div[data-id]` →

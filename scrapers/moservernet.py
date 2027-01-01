@@ -12,6 +12,11 @@ class MoserVernetScraper(BaseScraper):
     # timeout systématique à 90s. Les annonces sont déjà dans le HTML rendu
     # côté serveur, donc "domcontentloaded" suffit et est bien plus fiable.
     load_strategy = "domcontentloaded"
+    # Depuis GitHub Actions, la page capturée dès "domcontentloaded" était
+    # presque toujours sans annonce (0 du 02.12 au 30.12.2026, sauf 2 passages)
+    # alors que le même code en rend 36 depuis un PC : on attend une vraie
+    # carte, et à défaut on journalise ce que le site a servi.
+    wait_selector = "div[data-id] .property-card__title[href]"
 
     urls = [
         "https://www.moservernet.ch/louer/arcades-geneve_ateliers-geneve_bureaux-geneve_surfaces-commerciales-geneve/"

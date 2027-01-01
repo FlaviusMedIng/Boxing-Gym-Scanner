@@ -4,11 +4,21 @@ Scanner gratuit hébergé sur GitHub Actions pour repérer des locaux commerciau
 
 ## Fonctionnalités
 - scrape plusieurs sites immobiliers (realadvisor.ch, rosset.ch, pilet-renaud.ch,
-  immobilier.ch, acheter-louer.ch, naef.ch, moservernet.ch, netimmo.ch), avec
+  immobilier.ch, naef.ch, moservernet.ch, flatfox.ch, ftige.ch, geneve.ch,
+  et depuis le 2027-01-01 daudin.ch, comptoir-immo.ch, spg.ch, bory.ch,
+  gerofinance.ch, gerances.ch, storabble.com, dreamo.ch, remicom.com,
+  barnes-commercial.com, tournier.ch, regiebrun.ch, regisseurs.ch,
+  burger-sa.ch), avec
   une couverture explicite des arcades ET des dépôts (naef, moservernet,
   pilet-renaud ont chacun une catégorie dépôt séparée en plus de leur
   catégorie commerciale/bureaux)
 - filtre selon surface, loyer, quartier, vestiaires potentiels
+- regroupe les annonces publiées sur plusieurs sites (même adresse, ou même
+  loyer et même surface) : une seule carte, avec « Aussi sur : … »
+- écarte ce qui n'est pas un local (bureaux Regus, antennes, vitrines) et
+  signale les commerces à reprendre, classés plus bas
+- vérifie loyer, surface et prix au m² entre eux, calcule celui qui manque et
+  signale les prix douteux ; tri possible par prix au m²
 - stocke l'historique dans SQLite
 - exporte Excel et CSV
 - détecte nouvelles annonces / annonces modifiées / annonces supprimées
@@ -100,8 +110,28 @@ redéployer ailleurs ou en cas de recréation du Worker :
   depuis leur recherche (icône cloche / "créer une alerte") avec les mêmes
   critères : vous recevrez les nouvelles annonces aussi vite, sans
   contournement.
-- **spg.ch** : moteur de recherche chargé en JS depuis un widget externe
-  (+ reCAPTCHA), pas de contenu statique exploitable simplement.
+- **acheter-louer.ch, lookmove.ch, tutti.ch** : même protection Cloudflare
+  (403 « Un instant… »), constatée le 2027-01-01 en une visite chacun.
+  acheter-louer.ch a été scrapé jusqu'au 2026-08-28. Les alertes e-mail de
+  ces sites restent la bonne voie ; flatfox.ch (API ouverte) reprend une
+  partie des annonces du groupe homegate/immoscout24.
+- **immostreet.ch** : l'adresse filtrée existe bien
+  (`/fr/louer/commerce-industrie/canton-geneve`, 1810 annonces le 2027-01-01,
+  page lue une fois), mais Cloudflare bloque désormais les requêtes simples et
+  même robots.txt (403). Non scrapé par prudence ; mêmes annonces que
+  homegate/immoscout24.
+- **petitesannonces.ch** : ses règles (robots.txt) refusent nommément les
+  robots de collecte et la reproduction est interdite. Utiliser son bouton
+  « Créer une alerte email » sur Immobilier > Commerces (utile : annonces de
+  particuliers et de petits propriétaires, absentes ailleurs).
+- **wincasa.ch, Barnes** : publient leurs locaux sur immobilier.ch, lu en
+  entier pour Genève et Carouge.
+- **Vus le 2027-01-01 et non retenus** : bernard-nicod.ch et cbre.ch (403) ;
+  sbb-immobilien.ch (aucun local à Genève) ; icasa.ch (surtout des bureaux de
+  quelques m²) ; cogerim.ch, regieducentre.ch et verbel.ch (presque que des
+  logements) ; brolliet.ch et domicim.ch redirigent vers vimova.ch (reCAPTCHA).
+- **riviera-address.com** : agences de Monaco et de la Côte d'Azur, aucun
+  rapport avec Genève. **swissgroupinvest.com** : le domaine n'existe plus.
 - **wincasa.ch** : même situation, widget de recherche externe.
 - **urbanhome.ch** : quasiment aucune offre commerciale (portail surtout
   résidentiel), pas assez de volume pour justifier un scraper dédié.
@@ -111,29 +141,18 @@ redéployer ailleurs ou en cas de recréation du Worker :
   pas juste une requête brute) — bloqué par Cloudflare ("Just a moment...",
   403), même catégorie que homegate.ch/comparis.ch ci-dessus. La supposition
   précédente ("candidat, contenu détecté") n'a pas résisté au vrai test.
-- **immostreet.ch** : testé réellement le 2026-09-07, contrairement à ce qui
-  était supposé — **pas** de protection anti-bot (200 OK, vrai contenu), et
-  ses annonces pointent même directement vers les IDs immoscout24.ch/
-  homegate.ch (même groupe, données resyndiquées). Le vrai blocage est
-  ailleurs : `/fr/louer/local-commercial/geneve` renvoie un flux promotionnel
-  national non filtré (appartements meublés partout en Suisse, aucun lien
-  avec Genève ni le commercial) et `/fr/louer/commerce-industrie` a les bons
-  types d'annonces mais sans filtre géographique. Trouver le bon paramètre
-  d'URL demanderait de piloter le vrai formulaire de recherche du site — pas
-  fait cette fois, piste à reprendre avec plus de temps (voir CLAUDE.md).
-- **Gérance Immobilière Municipale (geneve.ch)** : la Ville de Genève loue
-  elle-même bureaux/arcades/dépôts/ateliers, liste publiée en PDF (pas en
-  HTML scrapable directement) et via un processus de candidature/dépôt de
-  garantie de 6 mois plutôt qu'un contact direct régie — nécessiterait un
-  scraper différent (parsing PDF) et un flux différent pour l'utilisateur.
-  Non implémenté, mentionné ici comme piste.
 
-**netimmo.ch, une réserve :** son CDN d'images (`img.realadvisor.ch`)
-suggère qu'il republie les mêmes données que realadvisor.ch (déjà scrapé) —
-attendez-vous à des doublons entre les deux sources dans les résultats.
-Gardé actif quand même car demandé explicitement ; à désactiver
-(`sites.netimmo.enabled: false`) si les doublons gênent plus qu'ils
-n'aident.
+**netimmo.ch** : désactivé le 2027-01-01, l'adresse redirige maintenant vers
+la page realadvisor.ch déjà scrapée.
+
+## Alerte « source muette »
+Si une source activée qui rendait des annonces en rend 0 pendant 3 passages
+de suite (`runtime.silent_source_runs`), un message Telegram et un e-mail le
+signalent, une seule fois par panne. L'état est dans la table `source_health`
+de `data/listings.db`.
+
+## Tests
+`pip install pytest` puis `python -m pytest tests` (sans réseau).
 
 ## Lancement local
 ```bash

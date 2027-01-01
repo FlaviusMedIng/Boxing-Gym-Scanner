@@ -66,6 +66,20 @@ sites:
     enabled: true
     start_urls:
       - "https://realadvisor.ch/fr/louer/ville-geneve/commercial"
+      # Une page ne montre que 24 annonces et la pagination (?page=N) est
+      # interdite par robots.txt (et sans effet) : on lit donc les pages par
+      # quartier, autorisées, plutôt que de paginer.
+      - "https://realadvisor.ch/fr/louer/quartier-cluse-philosophes/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-jonction-plainpalais/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-champel-roseraie/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-eaux-vives-lac/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-cite-centre/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-batie-acacias/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-paquis-navigation/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-delices-grottes/commercial"
+      - "https://realadvisor.ch/fr/louer/quartier-st-gervais-chantepoulet/commercial"
+      - "https://realadvisor.ch/fr/louer/1227-carouge-ge/commercial"
+      - "https://realadvisor.ch/fr/louer/1227-les-acacias/commercial"
     max_pages: 1
 
   rosset:
@@ -80,21 +94,39 @@ sites:
     # "transaction=rent&type=...&room_min=1&room_max=12&price_max=850000
     # &price_min=10000&surface_min=5&surface_max=1500&order_by=asc") et ne
     # peut pas combiner plusieurs types en une seule recherche : une URL par
-    # type de bien pertinent (ARCADE, DEPOT — valeurs trouvées dans le
+    # type de bien pertinent (ARCADE, DEPOT, BUREAU, INDUSTRIAL, DIVERS — valeurs trouvées dans le
     # formulaire de filtre du site).
     start_urls:
       - "https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUFSQ0FERSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M="
       - "https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURFUE9UJnJvb21fbWluPTEmcm9vbV9tYXg9MTImcHJpY2VfbWF4PTg1MDAwMCZwcmljZV9taW49MTAwMDAmc3VyZmFjZV9taW49NSZzdXJmYWNlX21heD0xNTAwJm9yZGVyX2J5PWFzYw=="
+      # BUREAU
+      - "https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUJVUkVBVSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M="
+      # INDUSTRIAL
+      - "https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUlORFVTVFJJQUwmcm9vbV9taW49MSZyb29tX21heD0xMiZwcmljZV9tYXg9ODUwMDAwJnByaWNlX21pbj0xMDAwMCZzdXJmYWNlX21pbj01JnN1cmZhY2VfbWF4PTE1MDAmb3JkZXJfYnk9YXNj"
+      # DIVERS
+      - "https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURJVkVSUyZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M="
     max_pages: 1
 
   immobilier_ch:
     enabled: true
     start_urls:
-      - "https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton"
-    max_pages: 6
+      # Ville de Genève + Carouge (les seules communes des critères), en
+      # entier. Avant le 2027-01-01 : 6 pages sur 45 du canton, dans un ordre
+      # changeant, soit environ 120 annonces sur 1060. Presque toutes les
+      # régies y publient (SPG, Comptoir Immobilier, Wincasa, Barnes, Moser
+      # Vernet, GIM...), pas besoin d'un scraper pour chacune.
+      # so=DateSortDesc : ordre stable, indispensable pour paginer.
+      - "https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-1?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc"
+      - "https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/carouge-ge/page-1?t=rent&c=4%3B7&p=c9611&nb=false&gr=2&so=DateSortDesc"
+    # Plafond de sécurité : la boucle s'arrête à la première page sans
+    # annonce nouvelle (~27 pages pour Genève, 3 pour Carouge).
+    max_pages: 35
 
   acheter_louer:
-    enabled: true
+    # Protégé par Cloudflare ("Un instant…", 403), constaté le 2027-01-01 :
+    # c'était la cause des timeouts depuis le 2026-08-28. Même règle que
+    # homegate : pas de contournement, utiliser les alertes e-mail du site.
+    enabled: false
     start_urls:
       - "https://www.acheter-louer.ch/louer/geneve-locaux-commerciaux-a-louer.html"
     max_pages: 4
@@ -111,9 +143,9 @@ sites:
   netimmo:
     # Portail agrégateur (image CDN partagé avec realadvisor.ch — probablement
     # la même source de données) : chevauchement significatif avec le
-    # scraper realadvisor déjà actif. Gardé activé quand même (demandé
-    # explicitement) — désactiver si les doublons gênent plus qu'ils n'aident.
-    enabled: true
+    # scraper realadvisor déjà actif. Désactivé le 2027-01-01 : l'adresse
+    # redirige désormais vers realadvisor.ch (même page, mêmes annonces).
+    enabled: false
     start_urls:
       - "https://www.netimmo.ch/local-commercial-a-louer-ville-geneve"
     max_pages: 4
@@ -126,6 +158,95 @@ sites:
       - "https://www.moservernet.ch/louer/arcades-geneve_ateliers-geneve_bureaux-geneve_surfaces-commerciales-geneve/"
       - "https://www.moservernet.ch/louer/depots-geneve/"
     max_pages: 1
+
+  flatfox:
+    # API JSON ouverte de flatfox.ch (même groupe que homegate/immoscout24,
+    # dont elle reprend une partie des annonces). Tout le canton.
+    enabled: true
+    start_urls:
+      - "https://flatfox.ch/api/v1/public-listing/?object_category=INDUSTRY&offer_type=RENT&state=GE"
+
+  fti:
+    # Fondation pour les terrains industriels : ateliers et dépôts en zone
+    # industrielle (surtout hors des quartiers actuellement cochés).
+    enabled: true
+    start_urls:
+      - "https://ftige.ch/biens-immobiliers/?contract=location"
+    max_pages: 12
+
+  gim:
+    # Gérance immobilière municipale de la Ville de Genève.
+    enabled: true
+    start_urls:
+      - "https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale"
+    max_pages: 1
+
+  # Régies lues sur leur propre site depuis le 2027-01-01 (scrapers/regies.py).
+  # robots.txt vérifié pour chacune, aucune protection anti-robot rencontrée.
+  daudin:
+    enabled: true
+    start_urls: ["https://www.daudin.ch/a-louer/"]
+  comptoir_immo:
+    enabled: true
+    start_urls: ["https://comptoir-immo.ch/location/biens-commerciaux/"]
+  spg:
+    enabled: true
+    start_urls: ["https://www.spg.ch/location/locaux-commerciaux/"]
+  bory:
+    enabled: true
+    start_urls: ["https://www.bory.ch/louer?types=LCO"]
+  gerofinance:
+    enabled: true
+    start_urls:
+      - "https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location"
+  gpf:
+    enabled: true
+    start_urls:
+      - "https://www.gerances.ch/a-louer/?type_bien[]=bureau&type_bien[]=commerce&type_bien[]=locaux-dactivite-entrepots-fr"
+  storabble:
+    enabled: true
+    start_urls: ["https://storabble.com/lagerraum/genf"]
+  # Portail d'Immomig, 651 locaux à Genève ; ?page=N est autorisé par robots.txt
+  # (seules les adresses /fr/a/... sont interdites). Environ 2 à 3 minutes.
+  dreamo:
+    enabled: true
+    start_urls:
+      - "https://www.dreamo.ch/fr/recherche/location/offices-geneve"
+      - "https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge"
+      - "https://www.dreamo.ch/fr/recherche/location/offices-les-acacias"
+    max_pages: 40
+  remicom:
+    enabled: true
+    start_urls: ["https://www.remicom.com/fr/liste-objets-location-locaux-commerciaux"]
+  # Commerces à REPRENDRE (prix de reprise en plus du loyer), dont des studios
+  # de sport. À activer seulement si Flavius et son père acceptent une reprise.
+  remicom_reprise:
+    enabled: false
+    start_urls:
+      - "https://www.remicom.com/fr/liste-objets-fonds-de-commerce-bien-etre"
+      - "https://www.remicom.com/fr/liste-objets-fonds-de-commerce-arcade-boutique"
+  barnes:
+    enabled: true
+    start_urls:
+      - "https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html"
+      - "https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html"
+      - "https://www.barnes-commercial.com/p7074-louer-bureaux.html"
+  # robots.txt : Crawl-delay 10 pour les trois suivants.
+  tournier:
+    enabled: true
+    crawl_delay_seconds: 10
+    start_urls: ["https://tournier.ch/location/"]
+  regiebrun:
+    enabled: true
+    crawl_delay_seconds: 10
+    start_urls: ["https://www.regiebrun.ch/wp-admin/admin-ajax.php?action=props&category=indus&deal=rent&current_page=1"]
+  regisseurs:
+    enabled: true
+    crawl_delay_seconds: 10
+    start_urls: ["https://www.regisseurs.ch/louer/"]
+  burger:
+    enabled: true
+    start_urls: ["https://www.burger-sa.ch/fr/louer"]
 
 output:
   sqlite_path: "data/listings.db"
@@ -156,6 +277,9 @@ runtime:
   # nombre de nouvelles tentatives en cas d'échec réseau/timeout.
   delay_between_requests_seconds: 2
   max_retries: 2
+  # Alerte "source muette" (Telegram + email) quand une source qui rendait
+  # des annonces en rend 0 pendant ce nombre de passages de suite.
+  silent_source_runs: 3
   # Heure de Genève à laquelle le scan quotidien tourne. Purement informatif
   # ici (préremplit le champ sur docs/criteria.html) — la valeur qui compte
   # réellement est le cron dans .github/workflows/scanner.yml, réécrit par

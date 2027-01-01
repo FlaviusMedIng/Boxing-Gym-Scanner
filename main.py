@@ -1,6 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
 from filters.gym_filter import matches_criteria
+from monitoring import source_health
 from notifier.email_notifier import send_email
 from notifier.telegram_notifier import send_telegram
 from scoring.gym_score import compute_score
@@ -9,7 +10,10 @@ from storage.database import Database
 from storage.excel_export import export_all
 from storage.site_generator import generate_site, generate_criteria_page
 from utils.config import load_config
+from utils.dedupe import find_duplicates
 from utils.logger import get_logger
+from utils.nature import is_takeover
+from utils.pricing import per_m2_year
 import hashlib
 import os
 
@@ -23,7 +27,9 @@ def format_listing_message(listing: dict) -> str:
         f"[{listing['site']}] {listing['title']}\n"
         f"Loyer: {listing.get('price_chf') or 'N/A'} CHF/mois\n"
         f"Surface: {listing.get('surface_m2') or 'N/A'} m²\n"
+        f"Prix au m²: {per_m2_year(listing.get('price_chf'), listing.get('surface_m2')) or 'N/A'} CHF/m²/an\n"
         f"Score: {listing.get('score', 0)}\n"
+        + ("Commerce à reprendre (prix de reprise à demander)\n" if is_takeover(listing) else "") +
         f"Lien: {listing['url']}"
     )
 
@@ -37,11 +43,14 @@ def main() -> int:
 
     scrapers = build_scrapers(config, logger)
     all_raw: list[dict] = []
+    counts: dict[str, int] = {}
     for scraper in scrapers:
+        counts[scraper.name] = 0
         try:
             logger.info("Running scraper: %s", scraper.name)
             items = scraper.scrape()
             logger.info("%s returned %s listings", scraper.name, len(items))
+            counts[scraper.name] = len(items)
             all_raw.extend(items)
         except Exception as exc:
             logger.exception("Scraper %s failed: %s", scraper.name, exc)
@@ -70,6 +79,13 @@ def main() -> int:
 
         processed.append(listing)
 
+    # Même local sur plusieurs sites : on n'en garde (et n'en signale) qu'un.
+    duplicates = find_duplicates([x for x in processed if x["matches"]], db.matching_ids())
+    logger.info("Doublons entre sites écartés : %s", len(duplicates))
+
+    for listing in processed:
+        if listing["id"] in duplicates:
+            listing["matches"] = False
         change_type = db.upsert_listing(listing)
         if listing["matches"]:
             if change_type == "new":
@@ -78,6 +94,13 @@ def main() -> int:
                 changed_listings.append(listing)
 
     db.mark_missing_as_removed(seen_ids)
+    db.save_duplicates(duplicates)
+
+    silent_sources = source_health.record_run(
+        db.conn, counts, config["runtime"].get("silent_source_runs", source_health.DEFAULT_THRESHOLD)
+    )
+    for source in silent_sources:
+        logger.warning("Source muette : %s (%s passages à 0)", source["site"], source["zero_streak"])
     export_all(processed, db, config)
     site_path = config["output"].get("site_path", "docs/index.html")
     generate_site(db, config, site_path)
@@ -95,14 +118,23 @@ def main() -> int:
         len(all_raw), len(processed), len(new_listings), len(changed_listings)
     )
 
+    if silent_sources:
+        alert = source_health.format_alert(silent_sources)
+        if config["notifications"].get("telegram_enabled", False):
+            send_telegram(alert, logger)
+        if config["notifications"].get("email_enabled", False):
+            send_email(subject="Scanner de locaux - source muette", body=alert, logger=logger)
+
     # Notification déclenchée uniquement par de VRAIES nouvelles annonces —
     # une annonce modifiée (prix, etc.) sans nouvelle annonce ce jour-là ne
     # déclenche plus rien (demandé par le user le 2026-08-30, pour un scan
     # quotidien plutôt que toutes les 3h : les changements seuls sont encore
     # suivis en base/sur le site, juste plus notifiés par message).
     if new_listings:
+        # Les mieux notées d'abord : le message n'en montre que 10.
+        new_listings.sort(key=lambda x: x["score"], reverse=True)
         joined_message = (
-            "Nouvelles annonces:\n\n" +
+            f"{len(new_listings)} nouvelle(s) annonce(s), les 10 mieux notées :\n\n" +
             "\n\n".join(format_listing_message(x) for x in new_listings[:10])
         )
 

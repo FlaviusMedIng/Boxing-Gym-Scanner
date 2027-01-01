@@ -4,7 +4,9 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from utils.nature import is_takeover
 from utils.parser import DISTRICTS, PROPERTY_TYPES
+from utils.pricing import NOTES, per_m2_year
 
 
 def _days_listed(first_seen_at: str | None, now: datetime) -> int | None:
@@ -38,6 +40,9 @@ def _row_to_dict(row, price_info: dict, now: datetime) -> dict:
         "days_listed": _days_listed(row["first_seen_at"], now),
         "initial_price_chf": price_info.get("first_price_chf"),
         "price_dropped": bool(price_info.get("price_dropped")),
+        "takeover": is_takeover(row),
+        "per_m2": per_m2_year(row["price_chf"], row["surface_m2"]),
+        "price_note": next((n for n in NOTES if n in (row["text_blob"] or "")), None),
     }
 
 
@@ -57,10 +62,20 @@ def generate_site(db, config: dict, output_path: str = "docs/index.html") -> Non
         # NaN (colonnes numériques pandas) n'est pas du JSON valide et ferait
         # échouer JSON.parse() côté client : on le remplace par null/None.
         df = df.astype(object).where(df.notna(), None)
+        records = df.to_dict("records")
+        duplicates = db.load_duplicates()
+        also_on: dict[str, list[dict]] = {}
+        # Un seul des sites précise parfois que le commerce est à reprendre.
+        takeovers = {duplicates[r["id"]] for r in records if r["id"] in duplicates and is_takeover(r)}
+        for r in records:
+            if r["id"] in duplicates:
+                also_on.setdefault(duplicates[r["id"]], []).append({"site": r["site"], "url": r["url"]})
         rows = [
-            _row_to_dict(r, price_summary.get(r["id"], {}), now)
-            for r in df.to_dict("records")
+            {**_row_to_dict(r, price_summary.get(r["id"], {}), now), "also_on": also_on.get(r["id"], [])}
+            for r in records if r["id"] not in duplicates
         ]
+        for r, row in zip((r for r in records if r["id"] not in duplicates), rows):
+            row["takeover"] = row["takeover"] or r["id"] in takeovers
 
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -212,6 +227,7 @@ _TEMPLATE = """<!doctype html>
         <option value="score">Score</option>
         <option value="oldest">Plus ancien d'abord</option>
         <option value="price_asc">Prix croissant</option>
+        <option value="m2_asc">Prix au m² croissant</option>
       </select>
     </label>
   </div>
@@ -292,6 +308,8 @@ function render() {
     filtered.sort((a, b) => (b.days_listed ?? -1) - (a.days_listed ?? -1));
   } else if (sortMode === 'price_asc') {
     filtered.sort((a, b) => (a.price_chf ?? Infinity) - (b.price_chf ?? Infinity));
+  } else if (sortMode === 'm2_asc') {
+    filtered.sort((a, b) => (a.per_m2 ?? Infinity) - (b.per_m2 ?? Infinity));
   } else {
     filtered.sort((a, b) => (b.score || 0) - (a.score || 0));
   }
@@ -314,14 +332,18 @@ function render() {
       <div class="meta">
         <span>${d.price_chf != null ? d.price_chf.toLocaleString('fr-CH') + ' CHF/mois' : 'Prix non publié'}</span>
         <span>${d.surface_m2 != null ? d.surface_m2 + ' m²' : 'Surface inconnue'}</span>
+        ${d.per_m2 ? `<span>${d.per_m2.toLocaleString('fr-CH')} CHF/m²/an</span>` : ''}
+        ${d.price_note ? `<span class="badge">${escapeHtml(d.price_note)}</span>` : ''}
         ${d.district ? `<span>${escapeHtml(d.district)}</span>` : ''}
         ${d.property_type ? `<span>${escapeHtml(d.property_type)}</span>` : ''}
         ${d.possible_changing_room ? '<span class="badge">Vestiaires possibles</span>' : ''}
+        ${d.takeover ? '<span class="badge">Commerce à reprendre</span>' : ''}
         ${d.status !== 'active' ? `<span class="badge">${escapeHtml(d.status)}</span>` : ''}
         ${d.days_listed != null ? `<span>En ligne depuis ${d.days_listed} jour${d.days_listed === 1 ? '' : 's'}</span>` : ''}
         ${d.price_dropped ? `<span class="badge good">Prix en baisse ↓ (initial ${d.initial_price_chf != null ? d.initial_price_chf.toLocaleString('fr-CH') : '?'} CHF)</span>` : ''}
       </div>
       <a class="cta" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Voir l'annonce →</a>
+      ${d.also_on.length ? `<div class="meta">Aussi sur : ${d.also_on.map(a => `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(a.site)}</a>`).join(', ')}</div>` : ''}
     </div>
   `).join('');
 

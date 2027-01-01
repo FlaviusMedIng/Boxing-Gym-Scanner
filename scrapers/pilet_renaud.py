@@ -25,9 +25,8 @@ class PiletRenaudScraper(BaseScraper):
                 locale="fr-CH",
                 viewport={"width": 1280, "height": 800},
             )
-            page = context.new_page()
-            page.route("**/*.{png,jpg,jpeg,gif,svg,woff,woff2,ttf}",
-                       lambda r: r.abort())
+            context.route("**/*.{png,jpg,jpeg,gif,svg,woff,woff2,ttf}",
+                          lambda r: r.abort())
 
             # Chaque URL correspond à un type de bien différent (le filtre
             # "type" du site est encodé dans le hash-fragment, ex: ARCADE,
@@ -35,9 +34,14 @@ class PiletRenaudScraper(BaseScraper):
             # une seule recherche, donc on parcourt les URLs une par une.
             for url in urls:
                 self.logger.info(f"[pilet_renaud] Playwright → {url}")
+                # Un onglet neuf par URL : elles ne diffèrent que par le "#...",
+                # et goto() ne recharge pas la page dans ce cas. Avant le
+                # 2027-01-01, seule la première catégorie était donc lue.
+                page = context.new_page()
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 time.sleep(5)
                 html = page.content()
+                page.close()
 
                 soup = BeautifulSoup(html, "html.parser")
                 results = self.parse_list_page(soup, url)
@@ -117,7 +121,7 @@ class PiletRenaudScraper(BaseScraper):
         m = re.search(r"loyer\s*chf\s*([\d'’]+)", text, re.I)
         if m:
             val = int(re.sub(r"[^\d]", "", m.group(1)))
-            if 300 <= val <= 200000:
+            if 10 <= val <= 200000:
                 return val
 
         # Pas de "Loyer CHF X" (ex: "Prix sur demande") : à défaut, un
@@ -128,12 +132,12 @@ class PiletRenaudScraper(BaseScraper):
             context_after = text[m.end():m.end() + 15].lower()
             if not re.search(r"m[²2]", context_after):
                 val = int(re.sub(r"[^\d]", "", m.group(1)))
-                if 300 <= val <= 200000:
+                if 10 <= val <= 200000:
                     return val
         return None
 
     def _parse_surface(self, text: str) -> float | None:
-        m = re.search(r"(\d{2,5}[\.,]?\d*)\s*m[²2]", text, re.I)
+        m = re.search(r"(\d{1,5}[\.,]?\d*)\s*m[²2]", text, re.I)
         if m:
             return float(m.group(1).replace(",", "."))
         return None

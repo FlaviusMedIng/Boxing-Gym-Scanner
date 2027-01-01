@@ -21,6 +21,9 @@ class BaseScraper:
     use_playwright = False
     load_strategy = "networkidle"
     max_pages = 1
+    # Sélecteur CSS à attendre avant de lire la page (Playwright seulement).
+    # Utile quand le HTML capturé trop tôt ne contient pas encore les annonces.
+    wait_selector: str | None = None
 
     def __init__(self, site_cfg: dict, config: dict, logger):
         self.site_cfg   = site_cfg
@@ -108,6 +111,16 @@ class BaseScraper:
                 timeout=self.timeout * 1000
             )
             self._dismiss_cookie_banner(page)
+            if self.wait_selector:
+                try:
+                    page.wait_for_selector(self.wait_selector, state="attached", timeout=20000)
+                except Exception:
+                    # On garde la page quand même : 0 annonce peut être vrai.
+                    # Titre et taille disent si c'était une page de blocage.
+                    self.logger.warning(
+                        f"[{self.name}] '{self.wait_selector}' absent de {url} "
+                        f"(titre : {page.title()!r}, {len(page.content())} caractères)"
+                    )
             html = page.content()
             browser.close()
         return html
@@ -127,6 +140,7 @@ class BaseScraper:
             compute_monthly_rent, parse_surface_m2,
             detect_district, extract_possible_changing_room, detect_property_type
         )
+        from utils.pricing import NOTES, published_per_m2_year, reconcile
         criteria = self.config.get("criteria", {})
         keywords = criteria.get("changing_room_keywords", [])
         combined = " ".join(filter(None, [text_blob, title, location_hint]))
@@ -138,12 +152,21 @@ class BaseScraper:
         # Si on a le prix mais pas la surface, tenter de parser la surface
         if surface_m2 is None:
             surface_m2 = parse_surface_m2(combined)
+        if surface_m2 is None:
+            # Parfois seulement dans l'adresse : ".../depot-louer-env-45m2-...".
+            in_url = re.search(r"(?<!\d)(?<!\d-)(\d{2,4})-?m2(?!\d)", url or "")
+            surface_m2 = float(in_url.group(1)) if in_url else None
         
         # Recalculer avec la surface si le premier essai a échoué
         if price_chf is None and surface_m2 is not None:
             price_chf = compute_monthly_rent(combined, surface_m2)
-    
-        district = detect_district(combined)
+
+        # Les trois valeurs se vérifient, et la manquante se calcule.
+        price_chf, surface_m2, note = reconcile(price_chf, surface_m2, published_per_m2_year(combined))
+        if note and not any(n in combined for n in NOTES):
+            text_blob = f"{text_blob or ''} · {note}"
+
+        district = detect_district(combined, url)
         possible_changing_room = extract_possible_changing_room(combined, keywords)
         property_type = detect_property_type(combined)
 

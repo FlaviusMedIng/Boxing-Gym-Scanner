@@ -9,10 +9,9 @@ from utils.parser import clean_text
 class ImmobilierChScraper(BaseScraper):
     name = "immobilier_ch"
     use_playwright = True
-    # 1 page ≈ 20 annonces. immobilier.ch en compte plusieurs centaines pour
-    # tout le canton ; on se limite à un nombre raisonnable de pages par run
-    # (le site trie par pertinence/plus récent en premier), le reste étant de
-    # toute façon filtré ensuite par quartier/loyer/surface.
+    # 1 page ≈ 20 annonces. Les URL de config.yaml demandent le tri par date
+    # (so=DateSortDesc) : le tri par défaut ("Offres TOP") change d'une page à
+    # l'autre, et paginer dessus faisait rater la moitié des annonces.
     max_pages = 6
 
     def parse_list_page(self, soup, base_url: str) -> list[dict]:
@@ -48,8 +47,8 @@ class ImmobilierChScraper(BaseScraper):
         return listings
 
     def build_page_url(self, start_url: str, page_num: int) -> str | None:
-        # ex: https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton
-        #  -> https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/canton/page-2
-        base = start_url.rstrip("/")
-        base = re.sub(r"/page-\d+$", "", base)
-        return f"{base}/page-{page_num}"
+        # ex: .../geneve/geneve/page-1?t=rent&...&so=DateSortDesc
+        #  -> .../geneve/geneve/page-2?t=rent&...&so=DateSortDesc
+        path, _, query = start_url.partition("?")
+        base = re.sub(r"/page-\d+$", "", path.rstrip("/"))
+        return f"{base}/page-{page_num}" + (f"?{query}" if query else "")

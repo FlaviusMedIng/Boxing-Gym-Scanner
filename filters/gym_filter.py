@@ -1,8 +1,12 @@
 from __future__ import annotations
-from utils.parser import normalize, extract_possible_changing_room
+from utils.nature import is_not_a_room
+from utils.parser import extract_possible_changing_room, mentions_district
 
 def matches_criteria(listing: dict, config: dict) -> bool:
     criteria = config["criteria"]
+
+    if is_not_a_room(listing):
+        return False
 
     # --- Prix --- ne rejeter QUE si le prix est connu ET trop élevé
     price = listing.get("price_chf")
@@ -27,9 +31,9 @@ def matches_criteria(listing: dict, config: dict) -> bool:
     ])).lower()
 
     allowed_districts = criteria.get("allowed_districts", [])
-    if allowed_districts:
-        allowed = [x.lower() for x in allowed_districts]
-        if not any(x in combined for x in allowed):
+    # city_only : en ville de Genève, sans quartier ni code postal publié.
+    if allowed_districts and not listing.get("city_only"):
+        if not any(mentions_district(combined, x) for x in allowed_districts):
             return False
 
     # --- Type de bien ---

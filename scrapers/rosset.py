@@ -33,14 +33,16 @@ class RossetScraper(BaseScraper):
             blob = clean_text(card.get_text(" ", strip=True))
             title = blob[:150]
 
-            listings.append(
-                self.make_listing(
-                    url=url,
-                    title=title,
-                    text_blob=blob,
-                    site=self.name,
-                    location_hint=blob,
-                )
+            listing = self.make_listing(
+                url=url,
+                title=title,
+                text_blob=blob,
+                site=self.name,
+                location_hint=blob,
             )
+            # Le site donne la rue sans code postal ("Genève, Rue Gourgas 23") :
+            # quartier inconnu, donc gardé plutôt qu'écarté en silence.
+            listing["city_only"] = blob.startswith("Genève,") and listing["district"] is None
+            listings.append(listing)
 
         return listings

@@ -1,4 +1,8 @@
 from __future__ import annotations
+from utils.nature import is_takeover
+
+# Un commerce à reprendre coûte un prix de reprise en plus du loyer.
+TAKEOVER_PENALTY = 30
 
 def compute_score(listing: dict, config: dict) -> int:
     score = 0
@@ -19,13 +23,9 @@ def compute_score(listing: dict, config: dict) -> int:
     elif surface >= 70:
         score += 15
 
-    # Prix
-    if price <= 1200:
-        score += 30
-    elif price <= 1600:
-        score += 22
-    elif price <= 2000:
-        score += 15
+    # Prix (compté à moitié si la surface est inconnue : souvent une cave ou un box)
+    price_points = 30 if price <= 1200 else 22 if price <= 1600 else 15 if price <= 2000 else 0
+    score += price_points if surface else price_points // 2
 
     # Quartier
     quartiers = ["plainpalais", "eaux-vives", "champel", "rive", "rives", "jonction"]
@@ -40,4 +40,7 @@ def compute_score(listing: dict, config: dict) -> int:
     if any(x in combined for x in ["rez", "rez-de-chaussee", "arcade", "ground floor", "vitrine"]):
         score += 5
 
-    return min(score, 100)
+    if is_takeover(listing):
+        score -= TAKEOVER_PENALTY
+
+    return max(0, min(score, 100))

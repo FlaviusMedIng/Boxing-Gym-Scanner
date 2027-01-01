@@ -67,7 +67,29 @@ class Database:
             "CREATE INDEX IF NOT EXISTS idx_price_history_listing_id "
             "ON price_history(listing_id)"
         )
+        # duplicates : même local vu sur plusieurs sites, recalculé à chaque
+        # passage. Table à part : ajouter une colonne à `listings` ferait
+        # repartir la table de zéro (voir _migrate_if_schema_drifted).
+        self.conn.execute('''
+            CREATE TABLE IF NOT EXISTS duplicates (
+                listing_id TEXT PRIMARY KEY,
+                kept_id    TEXT NOT NULL
+            )
+        ''')
         self.conn.commit()
+
+    def matching_ids(self) -> set[str]:
+        """Annonces actives déjà retenues lors des passages précédents."""
+        return {r["id"] for r in self.conn.execute(
+            "SELECT id FROM listings WHERE matches = 1 AND status = 'active'")}
+
+    def save_duplicates(self, duplicates: dict[str, str]) -> None:
+        self.conn.execute("DELETE FROM duplicates")
+        self.conn.executemany("INSERT INTO duplicates VALUES (?, ?)", duplicates.items())
+        self.conn.commit()
+
+    def load_duplicates(self) -> dict[str, str]:
+        return {r["listing_id"]: r["kept_id"] for r in self.conn.execute("SELECT * FROM duplicates")}
 
     def _migrate_if_schema_drifted(self) -> None:
         # Une base créée par une version antérieure du scanner peut avoir un

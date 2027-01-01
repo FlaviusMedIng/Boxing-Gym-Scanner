@@ -14,13 +14,26 @@ DISTRICTS = [
 # NPA (codes postaux) de la Ville de Genève vers quartier. Beaucoup d'annonces
 # mentionnent uniquement le NPA (ex: "1206 Genève") et jamais le nom du quartier
 # en toutes lettres, ce qui les faisait passer à travers le filtre par quartier.
-# Mapping volontairement restreint aux NPA sans ambiguïté raisonnable.
+# Un NPA couvre souvent plusieurs quartiers : on prend le quartier connu le plus
+# proche. 1202 = Sécheron/Nations/bas de la Servette, rattaché aux Pâquis
+# (voisins) ; 1204 = Cité/rues Basses/Rive, rattaché à Rive. Le nom du quartier
+# écrit dans l'annonce passe toujours avant le NPA.
 NPA_TO_DISTRICT = {
     "1201": "Cornavin",
+    "1202": "Pâquis",
+    "1203": "Charmilles",
+    "1204": "Rive",
     "1205": "Plainpalais",
     "1206": "Champel",
     "1207": "Eaux-Vives",
     "1208": "Eaux-Vives",
+    "1209": "Petit-Saconnex",
+}
+
+# Autres noms employés par les régies, rattachés au quartier connu le plus proche.
+DISTRICT_ALIASES = {
+    "Cité-Rues Basses": "Rive", "Rues Basses": "Rive", "Vieille-Ville": "Rive",
+    "Florissant": "Champel", "Malagnou": "Eaux-Vives", "Sécheron": "Pâquis",
 }
 
 def clean_text(value: str | None) -> str:
@@ -77,7 +90,21 @@ def parse_price_chf_month(text: str | None) -> int | None:
     # "CHF 200.-" : le ".-" (parfois ".–") marque l'absence de centimes et
     # s'intercale entre le nombre et l'unité (ex: "CHF 6'562.-/mois") ; il
     # doit être toléré sans quoi le prix suivi de "/mois" n'est pas détecté.
-    cents = r"(?:[.\-–]{1,3})?"
+    cents = r"(?:[.,]\d{2}|[.\-–]{1,3})?"  # ".-", ".–" ou ".00"
+    # "CHF 100.- CHF 152.-/ m2 / an" (naef, realadvisor) : le premier montant
+    # est le loyer mensuel. Les petits loyers sont acceptés quand l'unité est
+    # certaine, sinon un dépôt de 8 m² à 100 CHF passait pour "prix inconnu".
+    certain = [
+        rf"chf\s*([\d'’]+){cents}\s*chf\s*[\d'’]+{cents}\s*/?\s*m\s*[²2]\s*/?\s*an",
+        rf"chf\s*([\d'’]+){cents}\s*/?\s*mois",
+    ]
+    for pat in certain:
+        m = re.search(pat, t)
+        if m:
+            val = _extract_number(m.group(1))
+            if val and 10 <= val <= 300000:
+                return val
+
     patterns_monthly = [
         rf"chf\s*([\d'’\s]+){cents}\s*/?\s*(?:mois|month|mo\.?)",
         rf"([\d'’\s]+)\s*chf\s*/?\s*(?:mois|month)",
@@ -95,9 +122,11 @@ def parse_price_chf_month(text: str | None) -> int | None:
     # Éviter les prix/m²/an qui ont "m2" ou "m²" dans les 30 chars suivants
     m = re.search(r"chf\s*([\d'’\s]{3,})", t)
     if m:
-        # Vérifier que ce n'est pas un prix/m²
+        # Vérifier que ce n'est pas un prix/m² : l'unité doit SUIVRE le montant.
+        # Chercher "m2" n'importe où dans les 30 caractères suivants écartait
+        # "CHF 1'095.- Dépôt de 138 m²" et laissait le prix inconnu.
         context_after = t[m.end():m.end()+30]
-        if not re.search(r"m\s*[²2²]", context_after):
+        if not re.match(r"[.\-–\d\s]*(?:/|par|le|au|chf)?\s*m\s*[²2]", context_after):
             val = _extract_number(m.group(1))
             if val and 300 <= val <= 100000:
                 return val
@@ -110,7 +139,7 @@ def parse_price_m2_month(text: str | None) -> float | None:
     if not text:
         return None
     t = normalize(text)
-    cents = r"(?:[.\-–]{1,3})?"
+    cents = r"(?:[.,]\d{2}|[.\-–]{1,3})?"  # ".-", ".–" ou ".00"
     patterns = [
         rf"chf\s*([\d'’\s]+){cents}\s*/?\s*m\s*[²2²]\s*/?\s*(?:mois|month|mo\.?)",
         rf"([\d'’\s]+)\s*chf\s*/?\s*m\s*[²2²]\s*/?\s*(?:mois|month)",
@@ -129,7 +158,7 @@ def parse_price_m2_year(text: str | None) -> float | None:
     if not text:
         return None
     t = normalize(text)
-    cents = r"(?:[.\-–]{1,3})?"
+    cents = r"(?:[.,]\d{2}|[.\-–]{1,3})?"  # ".-", ".–" ou ".00"
     patterns = [
         rf"chf\s*([\d'’\s]+){cents}\s*/?\s*m\s*[²2²]\s*/?\s*(?:an|year|yr)",
         rf"([\d'’\s]+)\s*chf\s*/?\s*m\s*[²2²]\s*/?\s*(?:an|year)",
@@ -148,7 +177,7 @@ def parse_price_year(text: str | None) -> int | None:
     if not text:
         return None
     t = normalize(text)
-    cents = r"(?:[.\-–]{1,3})?"
+    cents = r"(?:[.,]\d{2}|[.\-–]{1,3})?"  # ".-", ".–" ou ".00"
     m = re.search(rf"chf\s*([\d'’\s]+){cents}\s*/?\s*(?:an|year|yr)(?!\s*/?\s*m)", t)
     if m:
         val = _extract_number(m.group(1))
@@ -194,7 +223,7 @@ def parse_surface_m2(text: str | None) -> float | None:
     # surfaces (ex: "1'280 m2") ; sans le tolérer dans la capture, seule
     # la partie après l'apostrophe était lue (280 au lieu de 1280).
     patterns = [
-        r"(\d[\d'’]{1,4}(?:\.\d+)?)\s*m\s*[²2²]",
+        r"(\d[\d'’]{0,5}(?:\.\d+)?)\s*m\s*[²2²]",
         r"surface[^\d]{0,20}(\d[\d'’]{1,4}(?:\.\d+)?)",
         r"(\d[\d'’]{1,4}(?:\.\d+)?)\s*m2",
     ]
@@ -204,20 +233,44 @@ def parse_surface_m2(text: str | None) -> float | None:
             raw = m.group(1).replace("'", "").replace("’", "")
             try:
                 val = float(raw)
-                if 20 <= val <= 10000:
+                if 1 <= val <= 10000:
                     return val
             except ValueError:
                 continue
     return None
 
-def detect_district(text: str | None) -> str | None:
-    t = normalize(text)
-    for district in DISTRICTS:
-        if normalize(district) in t:
-            return district
-    m = re.search(r"\b(120[5-8])\b", t)
+def mentions_district(text: str | None, district: str) -> bool:
+    """Vrai si le quartier est cité en mot entier.
+
+    Une simple recherche de sous-chaîne trouvait "rive" dans "arrivée". Et
+    "rive droite"/"rive gauche" désignent une moitié de la ville, pas le
+    quartier de Rive.
+    """
+    pattern = re.escape(normalize(district)).replace(r"\-", r"[\s\-]")
+    suffix = r"(?![\s\-]*(?:droite|gauche))" if normalize(district) in ("rive", "rives") else ""
+    return re.search(rf"(?<!\w){pattern}(?!\w){suffix}", normalize(text)) is not None
+
+def find_npa(text: str | None, url: str | None = None) -> str | None:
+    """Code postal genevois dans le texte ("1204 Genève"), sinon dans l'adresse
+    de la page ("/bureaux/1202/rue-...", "/geneve-15-1201/", naef et moservernet)."""
+    m = re.search(r"(?<![\d'’.])(12[0-9]{2})(?=\s+[a-z])(?!\s*(?:m2|m 2|chf))", normalize(text))
     if m:
-        return NPA_TO_DISTRICT.get(m.group(1))
+        return m.group(1)
+    m = re.search(r"(?:/|-)(12[0-9]{2})(?=/|-gen|-car|-les-aca)", url or "")
+    return m.group(1) if m else None
+
+def detect_district(text: str | None, url: str | None = None) -> str | None:
+    # « Rue de Carouge 57, 1205 » est à Plainpalais, pas à Carouge.
+    text = re.sub(r"\b(rue|route|rte|place) de carouge\b", r"\1", text or "", flags=re.I)
+    for district in DISTRICTS:
+        if mentions_district(text, district):
+            return district
+    npa = find_npa(text, url)
+    if npa:
+        return NPA_TO_DISTRICT.get(npa)
+    for alias, district in DISTRICT_ALIASES.items():
+        if mentions_district(text, alias):
+            return district
     return None
 
 def extract_possible_changing_room(text: str | None, keywords: list[str]) -> bool:
