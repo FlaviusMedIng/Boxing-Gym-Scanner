@@ -241,18 +241,20 @@ class Database:
         ).fetchall()
         return [dict(r) for r in rows]
 
-    def mark_missing_as_removed(self, current_ids: set[str]) -> None:
-        if current_ids:
-            placeholders = ",".join("?" * len(current_ids))
-            self.conn.execute(
-                f"UPDATE listings SET status='removed', last_changed_at=CURRENT_TIMESTAMP "
-                f"WHERE id NOT IN ({placeholders}) AND status='active'",
-                tuple(current_ids)
-            )
-        else:
-            self.conn.execute(
-                "UPDATE listings SET status='removed', last_changed_at=CURRENT_TIMESTAMP WHERE status='active'"
-            )
+    def mark_missing_as_removed(self, current_ids: set[str], failed_sites: set[str] = frozenset()) -> None:
+        """Marque comme supprimées les annonces absentes de ce passage.
+
+        Un site de `failed_sites` n'a rien renvoyé : en panne plutôt que vide.
+        Ses annonces restent actives 3 jours, sinon une panne d'un soir les
+        ferait disparaître puis revenir.
+        """
+        rows = self.conn.execute(
+            "SELECT id, site, last_seen_at >= datetime('now', '-3 days') FROM listings WHERE status='active'"
+        ).fetchall()
+        gone = [(r[0],) for r in rows if r[0] not in current_ids and not (r[1] in failed_sites and r[2])]
+        self.conn.executemany(
+            "UPDATE listings SET status='removed', last_changed_at=CURRENT_TIMESTAMP WHERE id=?", gone
+        )
         self.conn.commit()
 
     def dataframe(self):

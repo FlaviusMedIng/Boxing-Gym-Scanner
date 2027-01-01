@@ -201,6 +201,12 @@ appended to `text_blob`, because a new column would reset the `listings`
 table. The page shows and sorts by CHF/m2/year. Rents exclude charges when the
 site says so.
 
+**Refused from GitHub, fine from a Swiss home connection (first full run,
+2027-01-01):** dreamo.ch (403 "Blacklisted"), geneve.ch (gim, timeout) and
+regisseurs.ch (unreachable). Disabled in config.yaml; do not work around it
+with a proxy. A source that returns 0 keeps its listings active for 3 days
+(`mark_missing_as_removed`). A full run takes about 20 minutes.
+
 **`scrapers/regies2.py`** (dreamo, remicom, barnes, tournier, regiebrun,
 regisseurs, burger; 2027-01-01), plain requests. dreamo.ch is the Immomig
 portal (`?page=N` allowed, `/fr/a/` is not). `remicom_reprise` (businesses to

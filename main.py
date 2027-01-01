@@ -93,7 +93,7 @@ def main() -> int:
             elif change_type == "changed":
                 changed_listings.append(listing)
 
-    db.mark_missing_as_removed(seen_ids)
+    db.mark_missing_as_removed(seen_ids, {site for site, n in counts.items() if n == 0})
     db.save_duplicates(duplicates)
 
     silent_sources = source_health.record_run(

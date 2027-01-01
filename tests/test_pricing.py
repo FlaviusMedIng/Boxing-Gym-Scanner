@@ -1,4 +1,6 @@
 import pytest
+
+from utils.parser import parse_price_chf_month
 from scrapers.base_scraper import BaseScraper
 from utils.pricing import RENT_COMPUTED, SURFACE_COMPUTED, TO_CHECK, per_m2_year, reconcile
 
@@ -46,3 +48,13 @@ def test_surface_read_in_the_address(config, logger, url, expected):
     listing = BaseScraper({"start_urls": []}, config, logger).make_listing(
         url=url, text_blob="CHF 284.-/m 2 /an CHF 24.-/mois Industrie Carouge GE, Avenue de la Praille 55")
     assert (listing["price_chf"], listing["surface_m2"]) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Loyer sur demande Arcade 1202 Genève, Contactez l'agence pour l'adresse 250 m 2", None),
+    ("Arcade à louer, loyer à discuter, 1205 Genève", None),
+    ("Loyer mensuel : 1'250 charges comprises", 1250),
+    ("Loyer CHF 1200 par mois", 1200),
+])
+def test_postcode_is_not_a_rent(text, expected):
+    assert parse_price_chf_month(text) == expected

@@ -109,7 +109,8 @@ def parse_price_chf_month(text: str | None) -> int | None:
         rf"chf\s*([\d'’\s]+){cents}\s*/?\s*(?:mois|month|mo\.?)",
         rf"([\d'’\s]+)\s*chf\s*/?\s*(?:mois|month)",
         rf"loyer\s*(?:mensuel)?\s*chf\s*([\d'’\s]+)",
-        r"loyer[^\d]{0,20}([\d'’\s]{3,})",
+        # "Loyer sur demande Arcade 1202 Genève" : 1202 est le code postal.
+        r"loyer(?:(?!demande)[^\d]){0,20}(?!\s*12\d\d\s+[a-zà-ÿ])([\d'’\s]{3,})",
     ]
     for pat in patterns_monthly:
         m = re.search(pat, t, re.I)
