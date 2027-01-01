@@ -37315,3 +37315,332 @@ Call log:
 2027-01-01 22:09:58,852 [INFO] netimmo returned 0 listings
 2027-01-01 22:09:59,949 [INFO] Run complete. Total scraped=222 | processed=222 | new=0 | changed=9
 2027-01-01 22:09:59,949 [INFO] No new matching listings (changed_listings=9, not notified).
+2027-01-01 22:56:38,657 [INFO] Running scraper: realadvisor
+2027-01-01 22:56:38,657 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/ville-geneve/commercial
+2027-01-01 22:56:42,194 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:42,194 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-cluse-philosophes/commercial
+2027-01-01 22:56:44,540 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:44,540 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-jonction-plainpalais/commercial
+2027-01-01 22:56:46,479 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:46,479 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-champel-roseraie/commercial
+2027-01-01 22:56:48,250 [INFO] [realadvisor] page 1: 23 annonces (23 nouvelles)
+2027-01-01 22:56:48,250 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-eaux-vives-lac/commercial
+2027-01-01 22:56:50,065 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:50,065 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-cite-centre/commercial
+2027-01-01 22:56:52,170 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:52,170 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-batie-acacias/commercial
+2027-01-01 22:56:54,238 [INFO] [realadvisor] page 1: 21 annonces (21 nouvelles)
+2027-01-01 22:56:54,238 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-paquis-navigation/commercial
+2027-01-01 22:56:56,004 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:56:56,004 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-delices-grottes/commercial
+2027-01-01 22:56:57,958 [INFO] [realadvisor] page 1: 20 annonces (20 nouvelles)
+2027-01-01 22:56:57,958 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/quartier-st-gervais-chantepoulet/commercial
+2027-01-01 22:57:00,123 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:57:00,123 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/1227-carouge-ge/commercial
+2027-01-01 22:57:01,880 [INFO] [realadvisor] page 1: 24 annonces (24 nouvelles)
+2027-01-01 22:57:01,880 [INFO] [realadvisor] Fetching https://realadvisor.ch/fr/louer/1227-les-acacias/commercial
+2027-01-01 22:57:04,043 [INFO] [realadvisor] page 1: 21 annonces (21 nouvelles)
+2027-01-01 22:57:04,043 [INFO] realadvisor returned 277 listings
+2027-01-01 22:57:04,044 [INFO] Running scraper: rosset
+2027-01-01 22:57:04,044 [INFO] [rosset] Fetching https://www.rosset.ch/louer
+2027-01-01 22:57:09,768 [INFO] [rosset] page 1: 3 annonces (3 nouvelles)
+2027-01-01 22:57:09,768 [INFO] rosset returned 3 listings
+2027-01-01 22:57:09,768 [INFO] Running scraper: pilet_renaud
+2027-01-01 22:57:10,059 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUFSQ0FERSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=
+2027-01-01 22:57:16,616 [INFO] [pilet_renaud] 11 liens a.item-link trouvés
+2027-01-01 22:57:16,626 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUFSQ0FERSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=: 11 annonces
+2027-01-01 22:57:16,626 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURFUE9UJnJvb21fbWluPTEmcm9vbV9tYXg9MTImcHJpY2VfbWF4PTg1MDAwMCZwcmljZV9taW49MTAwMDAmc3VyZmFjZV9taW49NSZzdXJmYWNlX21heD0xNTAwJm9yZGVyX2J5PWFzYw==
+2027-01-01 22:57:22,985 [INFO] [pilet_renaud] 6 liens a.item-link trouvés
+2027-01-01 22:57:22,987 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURFUE9UJnJvb21fbWluPTEmcm9vbV9tYXg9MTImcHJpY2VfbWF4PTg1MDAwMCZwcmljZV9taW49MTAwMDAmc3VyZmFjZV9taW49NSZzdXJmYWNlX21heD0xNTAwJm9yZGVyX2J5PWFzYw==: 6 annonces
+2027-01-01 22:57:22,987 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUJVUkVBVSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=
+2027-01-01 22:57:29,319 [INFO] [pilet_renaud] 33 liens a.item-link trouvés
+2027-01-01 22:57:29,341 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUJVUkVBVSZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=: 33 annonces
+2027-01-01 22:57:29,341 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUlORFVTVFJJQUwmcm9vbV9taW49MSZyb29tX21heD0xMiZwcmljZV9tYXg9ODUwMDAwJnByaWNlX21pbj0xMDAwMCZzdXJmYWNlX21pbj01JnN1cmZhY2VfbWF4PTE1MDAmb3JkZXJfYnk9YXNj
+2027-01-01 22:57:35,681 [INFO] [pilet_renaud] 9 liens a.item-link trouvés
+2027-01-01 22:57:35,690 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPUlORFVTVFJJQUwmcm9vbV9taW49MSZyb29tX21heD0xMiZwcmljZV9tYXg9ODUwMDAwJnByaWNlX21pbj0xMDAwMCZzdXJmYWNlX21pbj01JnN1cmZhY2VfbWF4PTE1MDAmb3JkZXJfYnk9YXNj: 9 annonces
+2027-01-01 22:57:35,690 [INFO] [pilet_renaud] Playwright → https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURJVkVSUyZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=
+2027-01-01 22:57:41,944 [INFO] [pilet_renaud] 0 liens a.item-link trouvés
+2027-01-01 22:57:41,946 [INFO] [pilet_renaud] https://www.pilet-renaud.ch/fr/accueil/search/transaction/rent#dHJhbnNhY3Rpb249cmVudCZ0eXBlPURJVkVSUyZyb29tX21pbj0xJnJvb21fbWF4PTEyJnByaWNlX21heD04NTAwMDAmcHJpY2VfbWluPTEwMDAwJnN1cmZhY2VfbWluPTUmc3VyZmFjZV9tYXg9MTUwMCZvcmRlcl9ieT1hc2M=: 0 annonces
+2027-01-01 22:57:41,975 [INFO] [pilet_renaud] 59 annonces trouvées au total
+2027-01-01 22:57:41,975 [INFO] pilet_renaud returned 59 listings
+2027-01-01 22:57:41,975 [INFO] Running scraper: immobilier_ch
+2027-01-01 22:57:41,975 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-1?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:57:45,600 [INFO] [immobilier_ch] page 1: 23 annonces (23 nouvelles)
+2027-01-01 22:57:47,600 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-2?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:57:50,535 [INFO] [immobilier_ch] page 2: 23 annonces (23 nouvelles)
+2027-01-01 22:57:52,536 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-3?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:57:55,769 [INFO] [immobilier_ch] page 3: 20 annonces (20 nouvelles)
+2027-01-01 22:57:57,770 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-4?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:01,149 [INFO] [immobilier_ch] page 4: 8 annonces (8 nouvelles)
+2027-01-01 22:58:03,149 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-5?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:06,596 [INFO] [immobilier_ch] page 5: 20 annonces (20 nouvelles)
+2027-01-01 22:58:08,597 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-6?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:12,019 [INFO] [immobilier_ch] page 6: 20 annonces (20 nouvelles)
+2027-01-01 22:58:14,019 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-7?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:17,806 [INFO] [immobilier_ch] page 7: 19 annonces (19 nouvelles)
+2027-01-01 22:58:19,807 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-8?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:22,932 [INFO] [immobilier_ch] page 8: 23 annonces (23 nouvelles)
+2027-01-01 22:58:24,932 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-9?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:28,115 [INFO] [immobilier_ch] page 9: 19 annonces (19 nouvelles)
+2027-01-01 22:58:30,115 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-10?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:34,193 [INFO] [immobilier_ch] page 10: 18 annonces (18 nouvelles)
+2027-01-01 22:58:36,193 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-11?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:39,656 [INFO] [immobilier_ch] page 11: 18 annonces (18 nouvelles)
+2027-01-01 22:58:41,657 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-12?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:45,837 [INFO] [immobilier_ch] page 12: 13 annonces (13 nouvelles)
+2027-01-01 22:58:47,837 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-13?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:51,179 [INFO] [immobilier_ch] page 13: 14 annonces (14 nouvelles)
+2027-01-01 22:58:53,179 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-14?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:58:56,430 [INFO] [immobilier_ch] page 14: 17 annonces (17 nouvelles)
+2027-01-01 22:58:58,430 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-15?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:01,509 [INFO] [immobilier_ch] page 15: 16 annonces (16 nouvelles)
+2027-01-01 22:59:03,509 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-16?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:06,608 [INFO] [immobilier_ch] page 16: 17 annonces (17 nouvelles)
+2027-01-01 22:59:08,608 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-17?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:12,907 [INFO] [immobilier_ch] page 17: 21 annonces (21 nouvelles)
+2027-01-01 22:59:14,907 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-18?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:18,339 [INFO] [immobilier_ch] page 18: 23 annonces (23 nouvelles)
+2027-01-01 22:59:20,339 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-19?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:23,909 [INFO] [immobilier_ch] page 19: 20 annonces (20 nouvelles)
+2027-01-01 22:59:25,909 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-20?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:29,360 [INFO] [immobilier_ch] page 20: 20 annonces (20 nouvelles)
+2027-01-01 22:59:31,360 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-21?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:34,773 [INFO] [immobilier_ch] page 21: 20 annonces (20 nouvelles)
+2027-01-01 22:59:36,773 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-22?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:39,922 [INFO] [immobilier_ch] page 22: 18 annonces (18 nouvelles)
+2027-01-01 22:59:41,922 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-23?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:45,324 [INFO] [immobilier_ch] page 23: 14 annonces (14 nouvelles)
+2027-01-01 22:59:47,324 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-24?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:50,684 [INFO] [immobilier_ch] page 24: 16 annonces (16 nouvelles)
+2027-01-01 22:59:52,684 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-25?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 22:59:56,190 [INFO] [immobilier_ch] page 25: 8 annonces (8 nouvelles)
+2027-01-01 22:59:58,190 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-26?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:01,256 [INFO] [immobilier_ch] page 26: 9 annonces (9 nouvelles)
+2027-01-01 23:00:03,256 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-27?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:06,756 [INFO] [immobilier_ch] page 27: 5 annonces (5 nouvelles)
+2027-01-01 23:00:08,756 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/geneve/page-28?t=rent&c=4%3B7&p=c10377&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:12,783 [INFO] [immobilier_ch] page 28: 5 annonces (0 nouvelles)
+2027-01-01 23:00:12,784 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/carouge-ge/page-1?t=rent&c=4%3B7&p=c9611&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:15,782 [INFO] [immobilier_ch] page 1: 22 annonces (22 nouvelles)
+2027-01-01 23:00:17,783 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/carouge-ge/page-2?t=rent&c=4%3B7&p=c9611&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:21,326 [INFO] [immobilier_ch] page 2: 22 annonces (22 nouvelles)
+2027-01-01 23:00:23,326 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/carouge-ge/page-3?t=rent&c=4%3B7&p=c9611&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:26,480 [INFO] [immobilier_ch] page 3: 5 annonces (5 nouvelles)
+2027-01-01 23:00:28,480 [INFO] [immobilier_ch] Fetching https://www.immobilier.ch/fr/louer/commercial-industriel/geneve/carouge-ge/page-4?t=rent&c=4%3B7&p=c9611&nb=false&gr=2&so=DateSortDesc
+2027-01-01 23:00:31,862 [INFO] [immobilier_ch] page 4: 5 annonces (0 nouvelles)
+2027-01-01 23:00:31,862 [INFO] immobilier_ch returned 511 listings
+2027-01-01 23:00:31,862 [INFO] Running scraper: naef
+2027-01-01 23:00:31,862 [INFO] [naef] Fetching https://www.naef.ch/louer/surface-commerciales/geneve/geneve-ville/?sortingField=prix_desc&zoom=8
+2027-01-01 23:00:40,832 [INFO] [naef] page 1: 18 annonces (18 nouvelles)
+2027-01-01 23:00:40,832 [INFO] [naef] Fetching https://www.naef.ch/louer/depots/geneve/geneve-ville/?sortingField=prix_desc&zoom=8
+2027-01-01 23:00:48,386 [INFO] [naef] page 1: 8 annonces (8 nouvelles)
+2027-01-01 23:00:48,386 [INFO] naef returned 26 listings
+2027-01-01 23:00:48,387 [INFO] Running scraper: moservernet
+2027-01-01 23:00:48,387 [INFO] [moservernet] Fetching https://www.moservernet.ch/louer/arcades-geneve_ateliers-geneve_bureaux-geneve_surfaces-commerciales-geneve/
+2027-01-01 23:00:55,872 [INFO] [moservernet] page 1: 36 annonces (36 nouvelles)
+2027-01-01 23:00:55,872 [INFO] [moservernet] Fetching https://www.moservernet.ch/louer/depots-geneve/
+2027-01-01 23:01:01,772 [INFO] [moservernet] page 1: 11 annonces (11 nouvelles)
+2027-01-01 23:01:01,772 [INFO] moservernet returned 47 listings
+2027-01-01 23:01:01,772 [INFO] Running scraper: flatfox
+2027-01-01 23:01:42,261 [INFO] [flatfox] 1168 annonces (total annoncé par l'API : 1172)
+2027-01-01 23:01:42,261 [INFO] flatfox returned 1168 listings
+2027-01-01 23:01:42,261 [INFO] Running scraper: fti
+2027-01-01 23:01:42,261 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location
+2027-01-01 23:01:43,813 [INFO] [fti] page 1: 18 annonces (18 nouvelles)
+2027-01-01 23:01:45,813 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=2
+2027-01-01 23:01:46,900 [INFO] [fti] page 2: 18 annonces (18 nouvelles)
+2027-01-01 23:01:48,900 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=3
+2027-01-01 23:01:49,983 [INFO] [fti] page 3: 18 annonces (18 nouvelles)
+2027-01-01 23:01:51,983 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=4
+2027-01-01 23:01:53,050 [INFO] [fti] page 4: 18 annonces (18 nouvelles)
+2027-01-01 23:01:55,051 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=5
+2027-01-01 23:01:56,115 [INFO] [fti] page 5: 18 annonces (18 nouvelles)
+2027-01-01 23:01:58,116 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=6
+2027-01-01 23:01:59,158 [INFO] [fti] page 6: 10 annonces (10 nouvelles)
+2027-01-01 23:02:01,159 [INFO] [fti] Fetching https://ftige.ch/biens-immobiliers/?contract=location&pg=7
+2027-01-01 23:02:02,158 [INFO] [fti] page 7: 10 annonces (0 nouvelles)
+2027-01-01 23:02:02,158 [INFO] fti returned 100 listings
+2027-01-01 23:02:02,159 [INFO] Running scraper: gim
+2027-01-01 23:02:02,159 [INFO] [gim] Fetching https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale
+2027-01-01 23:03:32,605 [WARNING] [gim] Tentative 1 échouée sur https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale (HTTPSConnectionPool(host='www.geneve.ch', port=443): Max retries exceeded with url: /themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.geneve.ch', port=443) at 0x7f9e845466d0>, 'Connection to www.geneve.ch timed out. (connect timeout=90)'))), nouvel essai dans 3s
+2027-01-01 23:05:05,943 [WARNING] [gim] Tentative 2 échouée sur https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale (HTTPSConnectionPool(host='www.geneve.ch', port=443): Max retries exceeded with url: /themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.geneve.ch', port=443) at 0x7f9e84547b10>, 'Connection to www.geneve.ch timed out. (connect timeout=90)'))), nouvel essai dans 6s
+2027-01-01 23:06:42,176 [ERROR] [gim] Erreur sur https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale: HTTPSConnectionPool(host='www.geneve.ch', port=443): Max retries exceeded with url: /themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.geneve.ch', port=443) at 0x7f9e8452d290>, 'Connection to www.geneve.ch timed out. (connect timeout=90)'))
+2027-01-01 23:06:42,176 [INFO] gim returned 0 listings
+2027-01-01 23:06:42,176 [INFO] Running scraper: daudin
+2027-01-01 23:06:42,176 [INFO] [daudin] Fetching https://www.daudin.ch/a-louer/
+2027-01-01 23:06:44,035 [INFO] [daudin] page 1: 9 annonces (9 nouvelles)
+2027-01-01 23:06:44,036 [INFO] daudin returned 9 listings
+2027-01-01 23:06:44,036 [INFO] Running scraper: comptoir_immo
+2027-01-01 23:06:44,036 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/
+2027-01-01 23:06:46,024 [INFO] [comptoir_immo] page 1: 24 annonces (24 nouvelles)
+2027-01-01 23:06:48,025 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=2
+2027-01-01 23:06:49,761 [INFO] [comptoir_immo] page 2: 24 annonces (24 nouvelles)
+2027-01-01 23:06:51,761 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=3
+2027-01-01 23:06:55,476 [INFO] [comptoir_immo] page 3: 24 annonces (24 nouvelles)
+2027-01-01 23:06:57,476 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=4
+2027-01-01 23:06:59,077 [INFO] [comptoir_immo] page 4: 24 annonces (24 nouvelles)
+2027-01-01 23:07:01,078 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=5
+2027-01-01 23:07:03,272 [INFO] [comptoir_immo] page 5: 24 annonces (24 nouvelles)
+2027-01-01 23:07:05,272 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=6
+2027-01-01 23:07:06,882 [INFO] [comptoir_immo] page 6: 24 annonces (24 nouvelles)
+2027-01-01 23:07:08,882 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=7
+2027-01-01 23:07:10,499 [INFO] [comptoir_immo] page 7: 24 annonces (24 nouvelles)
+2027-01-01 23:07:12,500 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=8
+2027-01-01 23:07:14,088 [INFO] [comptoir_immo] page 8: 24 annonces (24 nouvelles)
+2027-01-01 23:07:16,088 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=9
+2027-01-01 23:07:17,569 [INFO] [comptoir_immo] page 9: 5 annonces (5 nouvelles)
+2027-01-01 23:07:19,569 [INFO] [comptoir_immo] Fetching https://comptoir-immo.ch/location/biens-commerciaux/?page=10
+2027-01-01 23:07:20,969 [INFO] [comptoir_immo] page 10: 0 annonces (0 nouvelles)
+2027-01-01 23:08:02,562 [INFO] comptoir_immo returned 139 listings
+2027-01-01 23:08:02,562 [INFO] Running scraper: spg
+2027-01-01 23:08:02,562 [INFO] [spg] Fetching https://www.spg.ch/location/locaux-commerciaux/
+2027-01-01 23:08:05,021 [INFO] [spg] page 1: 11 annonces (11 nouvelles)
+2027-01-01 23:08:05,021 [INFO] spg returned 11 listings
+2027-01-01 23:08:05,021 [INFO] Running scraper: bory
+2027-01-01 23:08:05,021 [INFO] [bory] Fetching https://www.bory.ch/louer?types=LCO
+2027-01-01 23:08:14,091 [INFO] [bory] page 1: 15 annonces (15 nouvelles)
+2027-01-01 23:08:14,091 [INFO] bory returned 15 listings
+2027-01-01 23:08:14,091 [INFO] Running scraper: gerofinance
+2027-01-01 23:08:14,091 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location
+2027-01-01 23:08:15,172 [INFO] [gerofinance] page 1: 11 annonces (11 nouvelles)
+2027-01-01 23:08:17,172 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=2
+2027-01-01 23:08:18,066 [INFO] [gerofinance] page 2: 11 annonces (11 nouvelles)
+2027-01-01 23:08:20,066 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=3
+2027-01-01 23:08:21,060 [INFO] [gerofinance] page 3: 11 annonces (11 nouvelles)
+2027-01-01 23:08:23,060 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=4
+2027-01-01 23:08:23,726 [INFO] [gerofinance] page 4: 11 annonces (11 nouvelles)
+2027-01-01 23:08:25,726 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=5
+2027-01-01 23:08:26,546 [INFO] [gerofinance] page 5: 11 annonces (11 nouvelles)
+2027-01-01 23:08:28,547 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=6
+2027-01-01 23:08:29,508 [INFO] [gerofinance] page 6: 10 annonces (10 nouvelles)
+2027-01-01 23:08:31,508 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=7
+2027-01-01 23:08:33,861 [INFO] [gerofinance] page 7: 11 annonces (9 nouvelles)
+2027-01-01 23:08:35,862 [INFO] [gerofinance] Fetching https://www.gerofinance.ch/p3157-alouer-surfaces-commerciales.html?type[]=4&type[]=5&type[]=7&type[]=13&type[]=16&modeAchatOrLocation=location&p=8
+2027-01-01 23:08:37,712 [INFO] [gerofinance] page 8: 11 annonces (0 nouvelles)
+2027-01-01 23:08:50,580 [INFO] gerofinance returned 74 listings
+2027-01-01 23:08:50,580 [INFO] Running scraper: gpf
+2027-01-01 23:08:50,580 [INFO] [gpf] Fetching https://www.gerances.ch/a-louer/?type_bien[]=bureau&type_bien[]=commerce&type_bien[]=locaux-dactivite-entrepots-fr
+2027-01-01 23:08:52,730 [INFO] [gpf] page 1: 12 annonces (12 nouvelles)
+2027-01-01 23:08:54,730 [INFO] [gpf] Fetching https://www.gerances.ch/a-louer/page/2?type_bien[]=bureau&type_bien[]=commerce&type_bien[]=locaux-dactivite-entrepots-fr
+2027-01-01 23:08:56,809 [INFO] [gpf] page 2: 12 annonces (12 nouvelles)
+2027-01-01 23:08:58,810 [INFO] [gpf] Fetching https://www.gerances.ch/a-louer/page/3?type_bien[]=bureau&type_bien[]=commerce&type_bien[]=locaux-dactivite-entrepots-fr
+2027-01-01 23:09:00,902 [INFO] [gpf] page 3: 12 annonces (12 nouvelles)
+2027-01-01 23:09:02,902 [INFO] [gpf] Fetching https://www.gerances.ch/a-louer/page/4?type_bien[]=bureau&type_bien[]=commerce&type_bien[]=locaux-dactivite-entrepots-fr
+2027-01-01 23:09:04,896 [INFO] [gpf] page 4: 12 annonces (12 nouvelles)
+2027-01-01 23:09:09,963 [INFO] gpf returned 48 listings
+2027-01-01 23:09:09,963 [INFO] Running scraper: storabble
+2027-01-01 23:09:09,963 [INFO] [storabble] Fetching https://storabble.com/lagerraum/genf
+2027-01-01 23:09:10,709 [INFO] [storabble] page 1: 13 annonces (13 nouvelles)
+2027-01-01 23:09:12,709 [INFO] [storabble] Fetching https://storabble.com/lagerraum/genf?page=2
+2027-01-01 23:09:13,424 [INFO] [storabble] page 2: 15 annonces (15 nouvelles)
+2027-01-01 23:09:15,424 [INFO] [storabble] Fetching https://storabble.com/lagerraum/genf?page=3
+2027-01-01 23:09:16,115 [INFO] [storabble] page 3: 7 annonces (7 nouvelles)
+2027-01-01 23:09:18,115 [INFO] [storabble] Fetching https://storabble.com/lagerraum/genf?page=4
+2027-01-01 23:09:18,982 [INFO] [storabble] page 4: 13 annonces (0 nouvelles)
+2027-01-01 23:09:18,982 [INFO] storabble returned 35 listings
+2027-01-01 23:09:18,982 [INFO] Running scraper: dreamo
+2027-01-01 23:09:18,982 [INFO] [dreamo] Fetching https://www.dreamo.ch/fr/recherche/location/offices-geneve
+2027-01-01 23:09:19,837 [WARNING] [dreamo] Tentative 1 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-geneve (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-geneve), nouvel essai dans 3s
+2027-01-01 23:09:23,558 [WARNING] [dreamo] Tentative 2 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-geneve (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-geneve), nouvel essai dans 6s
+2027-01-01 23:09:30,424 [ERROR] [dreamo] Erreur sur https://www.dreamo.ch/fr/recherche/location/offices-geneve: 403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-geneve
+2027-01-01 23:09:30,424 [INFO] [dreamo] Fetching https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge
+2027-01-01 23:09:30,977 [WARNING] [dreamo] Tentative 1 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge), nouvel essai dans 3s
+2027-01-01 23:09:34,521 [WARNING] [dreamo] Tentative 2 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge), nouvel essai dans 6s
+2027-01-01 23:09:40,891 [ERROR] [dreamo] Erreur sur https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge: 403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge
+2027-01-01 23:09:40,891 [INFO] [dreamo] Fetching https://www.dreamo.ch/fr/recherche/location/offices-les-acacias
+2027-01-01 23:09:41,409 [WARNING] [dreamo] Tentative 1 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-les-acacias (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-les-acacias), nouvel essai dans 3s
+2027-01-01 23:09:44,938 [WARNING] [dreamo] Tentative 2 échouée sur https://www.dreamo.ch/fr/recherche/location/offices-les-acacias (403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-les-acacias), nouvel essai dans 6s
+2027-01-01 23:09:51,687 [ERROR] [dreamo] Erreur sur https://www.dreamo.ch/fr/recherche/location/offices-les-acacias: 403 Client Error: Blacklisted for url: https://www.dreamo.ch/fr/recherche/location/offices-les-acacias
+2027-01-01 23:09:51,687 [INFO] dreamo returned 0 listings
+2027-01-01 23:09:51,687 [INFO] Running scraper: remicom
+2027-01-01 23:09:51,687 [INFO] [remicom] Fetching https://www.remicom.com/fr/liste-objets-location-locaux-commerciaux
+2027-01-01 23:09:53,103 [INFO] [remicom] page 1: 34 annonces (34 nouvelles)
+2027-01-01 23:09:55,103 [INFO] [remicom] Fetching https://www.remicom.com/fr/liste-objets-location-locaux-commerciaux?page=2
+2027-01-01 23:09:56,065 [INFO] [remicom] page 2: 19 annonces (19 nouvelles)
+2027-01-01 23:09:58,066 [INFO] [remicom] Fetching https://www.remicom.com/fr/liste-objets-location-locaux-commerciaux?page=3
+2027-01-01 23:09:58,853 [INFO] [remicom] page 3: 0 annonces (0 nouvelles)
+2027-01-01 23:09:58,853 [INFO] remicom returned 53 listings
+2027-01-01 23:09:58,853 [INFO] Running scraper: barnes
+2027-01-01 23:09:58,853 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html
+2027-01-01 23:09:59,881 [INFO] [barnes] page 1: 12 annonces (12 nouvelles)
+2027-01-01 23:10:01,881 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html?p=2
+2027-01-01 23:10:02,631 [INFO] [barnes] page 2: 12 annonces (12 nouvelles)
+2027-01-01 23:10:04,632 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html?p=3
+2027-01-01 23:10:05,399 [INFO] [barnes] page 3: 12 annonces (12 nouvelles)
+2027-01-01 23:10:07,399 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html?p=4
+2027-01-01 23:10:08,214 [INFO] [barnes] page 4: 6 annonces (6 nouvelles)
+2027-01-01 23:10:10,215 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7075-louer-arcades-commerciales.html?p=5
+2027-01-01 23:10:11,316 [INFO] [barnes] page 5: 6 annonces (0 nouvelles)
+2027-01-01 23:10:11,316 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html
+2027-01-01 23:10:11,946 [INFO] [barnes] page 1: 12 annonces (12 nouvelles)
+2027-01-01 23:10:13,947 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=2
+2027-01-01 23:10:14,628 [INFO] [barnes] page 2: 12 annonces (12 nouvelles)
+2027-01-01 23:10:16,628 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=3
+2027-01-01 23:10:17,325 [INFO] [barnes] page 3: 12 annonces (12 nouvelles)
+2027-01-01 23:10:19,325 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=4
+2027-01-01 23:10:20,102 [INFO] [barnes] page 4: 12 annonces (12 nouvelles)
+2027-01-01 23:10:22,102 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=5
+2027-01-01 23:10:23,091 [INFO] [barnes] page 5: 12 annonces (12 nouvelles)
+2027-01-01 23:10:25,091 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=6
+2027-01-01 23:10:26,351 [INFO] [barnes] page 6: 6 annonces (6 nouvelles)
+2027-01-01 23:10:28,351 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7076-louer-surfaces-logistiques.html?p=7
+2027-01-01 23:10:29,881 [INFO] [barnes] page 7: 6 annonces (0 nouvelles)
+2027-01-01 23:10:29,881 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html
+2027-01-01 23:10:30,770 [INFO] [barnes] page 1: 12 annonces (12 nouvelles)
+2027-01-01 23:10:32,770 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=2
+2027-01-01 23:10:33,813 [INFO] [barnes] page 2: 12 annonces (12 nouvelles)
+2027-01-01 23:10:35,813 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=3
+2027-01-01 23:10:36,672 [INFO] [barnes] page 3: 12 annonces (12 nouvelles)
+2027-01-01 23:10:38,673 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=4
+2027-01-01 23:10:39,436 [INFO] [barnes] page 4: 12 annonces (12 nouvelles)
+2027-01-01 23:10:41,436 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=5
+2027-01-01 23:10:42,143 [INFO] [barnes] page 5: 12 annonces (12 nouvelles)
+2027-01-01 23:10:44,143 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=6
+2027-01-01 23:10:44,977 [INFO] [barnes] page 6: 12 annonces (12 nouvelles)
+2027-01-01 23:10:46,977 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=7
+2027-01-01 23:10:47,889 [INFO] [barnes] page 7: 12 annonces (12 nouvelles)
+2027-01-01 23:10:49,890 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=8
+2027-01-01 23:10:50,786 [INFO] [barnes] page 8: 12 annonces (12 nouvelles)
+2027-01-01 23:10:52,787 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=9
+2027-01-01 23:10:53,531 [INFO] [barnes] page 9: 12 annonces (12 nouvelles)
+2027-01-01 23:10:55,531 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=10
+2027-01-01 23:10:56,516 [INFO] [barnes] page 10: 12 annonces (12 nouvelles)
+2027-01-01 23:10:58,516 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=11
+2027-01-01 23:10:59,210 [INFO] [barnes] page 11: 12 annonces (12 nouvelles)
+2027-01-01 23:11:01,210 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=12
+2027-01-01 23:11:02,051 [INFO] [barnes] page 12: 12 annonces (12 nouvelles)
+2027-01-01 23:11:04,051 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=13
+2027-01-01 23:11:04,771 [INFO] [barnes] page 13: 12 annonces (12 nouvelles)
+2027-01-01 23:11:06,771 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=14
+2027-01-01 23:11:07,524 [INFO] [barnes] page 14: 12 annonces (12 nouvelles)
+2027-01-01 23:11:09,524 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=15
+2027-01-01 23:11:10,094 [INFO] [barnes] page 15: 5 annonces (5 nouvelles)
+2027-01-01 23:11:12,095 [INFO] [barnes] Fetching https://www.barnes-commercial.com/p7074-louer-bureaux.html?p=16
+2027-01-01 23:11:13,539 [INFO] [barnes] page 16: 5 annonces (0 nouvelles)
+2027-01-01 23:11:41,941 [INFO] barnes returned 53 listings
+2027-01-01 23:11:41,941 [INFO] Running scraper: tournier
+2027-01-01 23:11:41,941 [INFO] [tournier] Fetching https://tournier.ch/location/
+2027-01-01 23:11:43,111 [INFO] [tournier] page 1: 6 annonces (6 nouvelles)
+2027-01-01 23:11:43,111 [INFO] tournier returned 6 listings
+2027-01-01 23:11:43,112 [INFO] Running scraper: regiebrun
+2027-01-01 23:11:43,112 [INFO] [regiebrun] Fetching https://www.regiebrun.ch/wp-admin/admin-ajax.php?action=props&category=indus&deal=rent&current_page=1
+2027-01-01 23:11:45,489 [INFO] [regiebrun] page 1: 9 annonces (9 nouvelles)
+2027-01-01 23:11:55,489 [INFO] [regiebrun] Fetching https://www.regiebrun.ch/wp-admin/admin-ajax.php?action=props&category=indus&deal=rent&current_page=2
+2027-01-01 23:11:56,661 [INFO] [regiebrun] page 2: 1 annonces (1 nouvelles)
+2027-01-01 23:12:06,661 [INFO] [regiebrun] Fetching https://www.regiebrun.ch/wp-admin/admin-ajax.php?action=props&category=indus&deal=rent&current_page=3
+2027-01-01 23:12:07,823 [INFO] [regiebrun] page 3: 0 annonces (0 nouvelles)
+2027-01-01 23:12:19,052 [INFO] regiebrun returned 10 listings
+2027-01-01 23:12:19,052 [INFO] Running scraper: regisseurs
+2027-01-01 23:12:19,052 [INFO] [regisseurs] Fetching https://www.regisseurs.ch/louer/
+2027-01-01 23:13:49,591 [WARNING] [regisseurs] Tentative 1 échouée sur https://www.regisseurs.ch/louer/ (HTTPSConnectionPool(host='www.regisseurs.ch', port=443): Max retries exceeded with url: /louer/ (Caused by NewConnectionError("HTTPSConnection(host='www.regisseurs.ch', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))), nouvel essai dans 3s
+2027-01-01 23:15:22,683 [WARNING] [regisseurs] Tentative 2 échouée sur https://www.regisseurs.ch/louer/ (HTTPSConnectionPool(host='www.regisseurs.ch', port=443): Max retries exceeded with url: /louer/ (Caused by NewConnectionError("HTTPSConnection(host='www.regisseurs.ch', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))), nouvel essai dans 6s
+2027-01-01 23:16:58,744 [ERROR] [regisseurs] Erreur sur https://www.regisseurs.ch/louer/: HTTPSConnectionPool(host='www.regisseurs.ch', port=443): Max retries exceeded with url: /louer/ (Caused by NewConnectionError("HTTPSConnection(host='www.regisseurs.ch', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+2027-01-01 23:16:58,744 [INFO] regisseurs returned 0 listings
+2027-01-01 23:16:58,744 [INFO] Running scraper: burger
+2027-01-01 23:16:58,744 [INFO] [burger] Fetching https://www.burger-sa.ch/fr/louer
+2027-01-01 23:16:59,835 [INFO] [burger] page 1: 1 annonces (1 nouvelles)
+2027-01-01 23:16:59,835 [INFO] burger returned 1 listings
+2027-01-01 23:17:00,308 [INFO] Doublons entre sites écartés : 93
+2027-01-01 23:17:04,767 [INFO] Run complete. Total scraped=2645 | processed=2605 | new=220 | changed=70
+2027-01-01 23:17:05,311 [INFO] Telegram notification sent.
+2027-01-01 23:17:11,021 [INFO] Email notification sent.
