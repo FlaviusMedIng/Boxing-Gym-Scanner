@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
+from utils.address import find_address
 from utils.nature import is_takeover
 from utils.parser import DISTRICTS, PROPERTY_TYPES
 from utils.pricing import NOTES, per_m2_year
@@ -29,14 +31,12 @@ def _row_to_dict(row, price_info: dict, now: datetime) -> dict:
         "price_chf": row["price_chf"],
         "surface_m2": row["surface_m2"],
         "district": row["district"],
+        "address": find_address(row["location_hint"], row["title"], row["text_blob"]),
         "property_type": row["property_type"],
         "possible_changing_room": bool(row["possible_changing_room"]),
         "score": row["score"],
         "matches": bool(row["matches"]),
-        "status": row["status"],
         "url": row["url"],
-        "first_seen_at": row["first_seen_at"],
-        "last_seen_at": row["last_seen_at"],
         "days_listed": _days_listed(row["first_seen_at"], now),
         "initial_price_chf": price_info.get("first_price_chf"),
         "price_dropped": bool(price_info.get("price_dropped")),
@@ -80,10 +80,10 @@ def generate_site(db, config: dict, output_path: str = "docs/index.html") -> Non
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    generated_at = datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+    generated_at = datetime.now(timezone.utc).astimezone(ZoneInfo("Europe/Zurich")).strftime("%d.%m.%Y à %H:%M")
     criteria = config.get("criteria", {})
 
-    html = _TEMPLATE.replace("__DATA_JSON__", json.dumps(rows, ensure_ascii=False))
+    html = _TEMPLATE.replace("__DATA_JSON__", json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c"))
     html = html.replace("__GENERATED_AT__", generated_at)
     html = html.replace("__MAX_RENT__", str(criteria.get("max_rent_chf_month", "")))
     html = html.replace("__MIN_SURFACE__", str(criteria.get("min_surface_m2", "")))
@@ -181,6 +181,7 @@ _TEMPLATE = """<!doctype html>
     margin-top: 6px; align-self: start; font-size: 0.85rem; font-weight: 600;
     color: var(--accent); text-decoration: none;
   }
+  .card .meta a { color: var(--accent); }
   .card a.cta:hover { text-decoration: underline; }
   .empty { color: var(--muted); padding: 40px; text-align: center; }
 </style>
@@ -195,7 +196,7 @@ _TEMPLATE = """<!doctype html>
 
   <div class="filters">
     <label>Recherche
-      <input type="text" id="f-text" placeholder="titre, adresse...">
+      <input type="text" id="f-text" placeholder="titre, rue, quartier...">
     </label>
     <label>Site
       <select id="f-site"><option value="">Tous</option></select>
@@ -212,11 +213,13 @@ _TEMPLATE = """<!doctype html>
     <label>Surface min (m²)
       <input type="number" id="f-surface" placeholder="ex: 70">
     </label>
-    <label>Statut
-      <select id="f-status">
-        <option value="active" selected>Actives</option>
-        <option value="">Toutes (y compris supprimées)</option>
-      </select>
+    <label class="toggle">
+      <input type="checkbox" id="f-known">
+      Prix et surface connus
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="f-no-takeover">
+      Sans commerce à reprendre
     </label>
     <label class="toggle">
       <input type="checkbox" id="f-matches-only" checked>
@@ -225,6 +228,7 @@ _TEMPLATE = """<!doctype html>
     <label>Trier par
       <select id="f-sort">
         <option value="score">Score</option>
+        <option value="newest">Plus récent d'abord</option>
         <option value="oldest">Plus ancien d'abord</option>
         <option value="price_asc">Prix croissant</option>
         <option value="m2_asc">Prix au m² croissant</option>
@@ -247,8 +251,9 @@ const els = {
   type: document.getElementById('f-type'),
   price: document.getElementById('f-price'),
   surface: document.getElementById('f-surface'),
-  status: document.getElementById('f-status'),
   matchesOnly: document.getElementById('f-matches-only'),
+  known: document.getElementById('f-known'),
+  noTakeover: document.getElementById('f-no-takeover'),
   sort: document.getElementById('f-sort'),
   grid: document.getElementById('grid'),
   empty: document.getElementById('empty'),
@@ -281,31 +286,37 @@ function escapeHtml(s) {
   }[c]));
 }
 
+// Sans accents ni majuscules : « paquis » trouve « Pâquis ».
+const plain = s => (s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+
 function render() {
-  const text = els.text.value.trim().toLowerCase();
+  const words = plain(els.text.value).split(/\\s+/).filter(Boolean);
   const site = els.site.value;
   const district = els.district.value;
   const type = els.type.value;
   const maxPrice = parseFloat(els.price.value);
   const minSurface = parseFloat(els.surface.value);
-  const status = els.status.value;
   const matchesOnly = els.matchesOnly.checked;
 
   const filtered = DATA.filter(d => {
-    if (status && d.status !== status) return false;
     if (matchesOnly && !d.matches) return false;
     if (site && d.site !== site) return false;
     if (district && d.district !== district) return false;
     if (type && d.property_type !== type) return false;
     if (!isNaN(maxPrice) && d.price_chf != null && d.price_chf > maxPrice) return false;
     if (!isNaN(minSurface) && d.surface_m2 != null && d.surface_m2 < minSurface) return false;
-    if (text && !(d.title || '').toLowerCase().includes(text)) return false;
+    if (els.known.checked && (d.price_chf == null || d.surface_m2 == null)) return false;
+    if (els.noTakeover.checked && d.takeover) return false;
+    const haystack = plain([d.title, d.address, d.district, d.property_type, d.site].join(' '));
+    if (!words.every(w => haystack.includes(w))) return false;
     return true;
   });
 
   const sortMode = els.sort.value;
   if (sortMode === 'oldest') {
     filtered.sort((a, b) => (b.days_listed ?? -1) - (a.days_listed ?? -1));
+  } else if (sortMode === 'newest') {
+    filtered.sort((a, b) => (a.days_listed ?? Infinity) - (b.days_listed ?? Infinity) || (b.score || 0) - (a.score || 0));
   } else if (sortMode === 'price_asc') {
     filtered.sort((a, b) => (a.price_chf ?? Infinity) - (b.price_chf ?? Infinity));
   } else if (sortMode === 'm2_asc') {
@@ -315,7 +326,7 @@ function render() {
   }
 
   els.stats.innerHTML = `
-    <div class="stat"><div class="n">${DATA.length}</div><div class="l">annonces au total</div></div>
+    <div class="stat"><div class="n">${DATA.length}</div><div class="l">annonces en ligne</div></div>
     <div class="stat"><div class="n">${DATA.filter(d => d.matches).length}</div><div class="l">correspondent aux critères</div></div>
     <div class="stat"><div class="n">${filtered.length}</div><div class="l">affichées avec ces filtres</div></div>
   `;
@@ -335,11 +346,11 @@ function render() {
         ${d.per_m2 ? `<span>${d.per_m2.toLocaleString('fr-CH')} CHF/m²/an</span>` : ''}
         ${d.price_note ? `<span class="badge">${escapeHtml(d.price_note)}</span>` : ''}
         ${d.district ? `<span>${escapeHtml(d.district)}</span>` : ''}
+        ${d.address ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address + (/12\\d\\d/.test(d.address) ? '' : ', Genève'))}" target="_blank" rel="noopener">${escapeHtml(d.address)}</a>` : ''}
         ${d.property_type ? `<span>${escapeHtml(d.property_type)}</span>` : ''}
         ${d.possible_changing_room ? '<span class="badge">Vestiaires possibles</span>' : ''}
         ${d.takeover ? '<span class="badge">Commerce à reprendre</span>' : ''}
-        ${d.status !== 'active' ? `<span class="badge">${escapeHtml(d.status)}</span>` : ''}
-        ${d.days_listed != null ? `<span>En ligne depuis ${d.days_listed} jour${d.days_listed === 1 ? '' : 's'}</span>` : ''}
+        ${d.days_listed != null ? `<span>${d.days_listed === 0 ? "Repérée aujourd'hui" : `Repérée il y a ${d.days_listed} jour${d.days_listed === 1 ? '' : 's'}`}</span>` : ''}
         ${d.price_dropped ? `<span class="badge good">Prix en baisse ↓ (initial ${d.initial_price_chf != null ? d.initial_price_chf.toLocaleString('fr-CH') : '?'} CHF)</span>` : ''}
       </div>
       <a class="cta" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Voir l'annonce →</a>
@@ -350,7 +361,7 @@ function render() {
   els.empty.style.display = filtered.length ? 'none' : 'block';
 }
 
-for (const el of [els.text, els.site, els.district, els.type, els.price, els.surface, els.status, els.matchesOnly, els.sort]) {
+for (const el of [els.text, els.site, els.district, els.type, els.price, els.surface, els.matchesOnly, els.known, els.noTakeover, els.sort]) {
   el.addEventListener('input', render);
   el.addEventListener('change', render);
 }
@@ -549,7 +560,7 @@ document.getElementById('f').addEventListener('submit', async (e) => {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
-      statusEl.textContent = 'Envoyé ! Les nouveaux critères seront actifs au prochain scan (~3h max).';
+      statusEl.textContent = 'Envoyé ! Les nouveaux critères seront actifs au prochain scan quotidien.';
       statusEl.className = 'ok';
     } else {
       statusEl.textContent = 'Erreur : ' + (data.error || res.statusText);

@@ -95,6 +95,7 @@ def main() -> int:
 
     db.mark_missing_as_removed(seen_ids, {site for site, n in counts.items() if n == 0})
     db.save_duplicates(duplicates)
+    logger.info("Annonces retirées effacées de la base : %s", db.purge_removed())
 
     silent_sources = source_health.record_run(
         db.conn, counts, config["runtime"].get("silent_source_runs", source_health.DEFAULT_THRESHOLD)

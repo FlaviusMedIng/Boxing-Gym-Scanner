@@ -176,7 +176,8 @@ sites:
 
   gim:
     # Gérance immobilière municipale de la Ville de Genève.
-    enabled: false  # geneve.ch ne répond pas aux serveurs de GitHub (2027-01-01) ; marche depuis un PC en Suisse
+    enabled: true
+    home: true  # geneve.ch ne répond pas aux serveurs de GitHub : lu par scripts/collect_home.py
     start_urls:
       - "https://www.geneve.ch/themes/logement-finances-vie-economique/portail-location-gerance-immobiliere-municipale"
     max_pages: 1
@@ -209,7 +210,8 @@ sites:
   # Portail d'Immomig, 651 locaux à Genève ; ?page=N est autorisé par robots.txt
   # (seules les adresses /fr/a/... sont interdites). Environ 2 à 3 minutes.
   dreamo:
-    enabled: false  # répond 403 « Blacklisted » aux serveurs de GitHub (2027-01-01) ; marche depuis un PC en Suisse
+    enabled: true
+    home: true  # répond 403 « Blacklisted » aux serveurs de GitHub : lu par scripts/collect_home.py
     start_urls:
       - "https://www.dreamo.ch/fr/recherche/location/offices-geneve"
       - "https://www.dreamo.ch/fr/recherche/location/offices-carouge-ge"
@@ -241,7 +243,8 @@ sites:
     crawl_delay_seconds: 10
     start_urls: ["https://www.regiebrun.ch/wp-admin/admin-ajax.php?action=props&category=indus&deal=rent&current_page=1"]
   regisseurs:
-    enabled: false  # injoignable depuis les serveurs de GitHub (2027-01-01) ; marche depuis un PC en Suisse
+    enabled: true
+    home: true  # injoignable depuis les serveurs de GitHub : lu par scripts/collect_home.py
     crawl_delay_seconds: 10
     start_urls: ["https://www.regisseurs.ch/louer/"]
   burger:

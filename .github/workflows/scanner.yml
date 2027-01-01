@@ -76,4 +76,6 @@ jobs:
           git add data/listings.db data/listings.xlsx data/listings.csv data/scanner.log docs/index.html docs/criteria.html || true
           git diff --cached --quiet && exit 0
           git commit -m "Update scanner data [skip ci]"
+          # Le PC peut avoir déposé data/home_sources.json pendant le scan.
+          git pull --rebase
           git push

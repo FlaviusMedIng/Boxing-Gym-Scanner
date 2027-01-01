@@ -203,8 +203,10 @@ site says so.
 
 **Refused from GitHub, fine from a Swiss home connection (first full run,
 2027-01-01):** dreamo.ch (403 "Blacklisted"), geneve.ch (gim, timeout) and
-regisseurs.ch (unreachable). Disabled in config.yaml; do not work around it
-with a proxy. A source that returns 0 keeps its listings active for 3 days
+regisseurs.ch (unreachable). Marked `home: true`: `scripts/collect_home.py` reads
+them from a PC in Geneva and uploads `data/home_sources.json` through `gh api`;
+the GitHub run then reads that file (`scrapers/home.py`, refused after 7 days).
+No proxy. A source that returns 0 keeps its listings active for 3 days
 (`mark_missing_as_removed`). A full run takes about 20 minutes.
 
 **`scrapers/regies2.py`** (dreamo, remicom, barnes, tournier, regiebrun,

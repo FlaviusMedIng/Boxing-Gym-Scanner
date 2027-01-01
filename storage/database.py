@@ -257,9 +257,24 @@ class Database:
         )
         self.conn.commit()
 
+    def purge_removed(self, days: int = 30) -> int:
+        """Efface les annonces retirées depuis plus de `days` jours.
+
+        Le délai évite de signaler comme nouvelle une annonce qui revient
+        après quelques jours d'absence.
+        """
+        old = [(r[0],) for r in self.conn.execute(
+            "SELECT id FROM listings WHERE status='removed' AND last_seen_at < datetime('now', ?)", (f"-{int(days)} days",)
+        )]
+        self.conn.executemany("DELETE FROM price_history WHERE listing_id=?", old)
+        self.conn.executemany("DELETE FROM listings WHERE id=?", old)
+        self.conn.commit()
+        return len(old)
+
     def dataframe(self):
+        """Annonces en ligne seulement : les retirées ne sont plus montrées."""
         import pandas as pd
         return pd.read_sql_query(
-            "SELECT * FROM listings ORDER BY score DESC, last_seen_at DESC",
+            "SELECT * FROM listings WHERE status='active' ORDER BY score DESC, last_seen_at DESC",
             self.conn
         )
