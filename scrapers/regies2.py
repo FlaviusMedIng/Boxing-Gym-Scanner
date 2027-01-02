@@ -139,6 +139,36 @@ class RemicomScraper(RegieScraper):
                 "price_chf": _amount(price) if "CHF" in price and not self.reprise else None,
                 "surface_m2": float(surface.group(1)) if surface else None}
 
+    def scrape(self):
+        listings = super().scrape()
+        if not self.reprise:
+            self._read_rents(listings)
+        return listings
+
+    def _read_rents(self, listings):
+        """« Nous consulter » dans la liste, mais « CHF 553.-/m2/an » dans la fiche."""
+        import time
+        budget = 15
+        for listing in listings:
+            if budget <= 0:
+                break
+            if listing["price_chf"] or not listing["surface_m2"] or not (listing["district"] or listing.get("city_only")):
+                continue
+            budget -= 1
+            try:
+                time.sleep(self.delay_seconds)
+                text = self.detail_text(self.fetch_html(listing["url"]))
+            except Exception as exc:
+                self.logger.warning("[%s] fiche illisible %s : %s", self.name, listing["url"], exc)
+                continue
+            m = re.search(r"Loyer[^:]{0,20}:\s*(CHF [\d'’]+\.?-?\s*/\s*m[2²]\s*/\s*an)", text)
+            if m:
+                city_only = listing.get("city_only")
+                listing.update(self.make_listing(
+                    url=listing["url"], title=listing["title"], text_blob=f"{listing['text_blob']} · {m.group(1)}",
+                    site=self.name, location_hint=listing["location_hint"], surface_m2=listing["surface_m2"]))
+                listing["city_only"] = city_only
+
 
 class RemicomRepriseScraper(RemicomScraper):
     """Fonds de commerce à reprendre (fitness, bien-être, arcades).

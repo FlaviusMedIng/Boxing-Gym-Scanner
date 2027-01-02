@@ -55,18 +55,41 @@ class RealAdvisorScraper(BaseScraper):
                     break
                 container = parent
 
-            text_blob = clean_text(container.get_text(" ", strip=True))
-            title = clean_text(link.get_text(" ", strip=True))[:200]
-
-            listings.append(self.make_listing(
-                url=url,
-                title=title,
-                text_blob=text_blob,
-                site=self.name,
-                location_hint=text_blob,
-            ))
+            fields = self._read_card(link) or {
+                "title": clean_text(link.get_text(" ", strip=True))[:200],
+                "text_blob": clean_text(container.get_text(" ", strip=True)),
+                "location_hint": clean_text(container.get_text(" ", strip=True)),
+            }
+            listings.append(self.make_listing(url=url, site=self.name, **fields))
 
         return listings
+
+    @staticmethod
+    def _read_card(link) -> dict | None:
+        """Champs de la carte, sans l'âge de l'annonce ni l'agence : « GRANGE
+        Carouge » plaçait à Carouge un dépôt de Champel, et le titre était
+        « Aucune photo il y a 3 mois maison.work 45 m²... ».
+        """
+        parts = [clean_text(x) for x in link.stripped_strings]
+        start = next((i for i, x in enumerate(parts) if x.endswith(" à louer") and i + 2 < len(parts)
+                      and re.search(r"\b\d{4} \S", parts[i + 1])), None)
+        if start is None:
+            return None
+        kind, address, rest = parts[start].removesuffix(" à louer"), parts[start + 1], parts[start + 2:]
+        # Nom du portail d'origine, parfois avant le titre ("immobilier.ch").
+        rest = [x for x in rest if not re.fullmatch(r"[\w-]+\.(?:ch|com|work)|-", x)]
+        if not rest:
+            return None
+        title, details = rest[0], parts[:start] + rest[1:]
+        rent = next((x for x in details if re.fullmatch(r"CHF [\d'’]+", x)), None)
+        per_m2 = next((x for x in details if re.fullmatch(r"CHF [\d'’]+ m² / an", x)), None)
+        size = next((m for m in (re.search(r"(?:^|• )(\d+(?:\.\d+)?) m² •", x) for x in details) if m), None)
+        skip = re.compile(r"CHF|•|Prix sur demande|^il y a |^Aucune photo|^\d+$|terrasse|balcon|parking", re.I)
+        features = [x for x in dict.fromkeys(rest[1:]) if not skip.search(x) and x != kind]
+        blob = [kind, f"{size.group(1)} m²" if size else "", address, title,
+                f"{rent}.-/mois" if rent else "Prix sur demande", per_m2.replace(" m²", ".-/m²") if per_m2 else "", *features]
+        return {"title": f"{title} · {address}"[:200], "text_blob": " · ".join(x for x in blob if x),
+                "location_hint": address, "surface_m2": float(size.group(1)) if size else None}
 
     def _is_nav_url(self, href: str) -> bool:
         for pat in self._NAV_PATTERNS:

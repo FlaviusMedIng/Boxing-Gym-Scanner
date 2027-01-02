@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import re
 import time
 
 import requests
 
 from scrapers.base_scraper import BaseScraper
-from utils.parser import clean_text, extract_possible_changing_room
+from utils.parser import clean_text, extract_possible_changing_room, parse_surface_m2
 from utils.pricing import RENT_COMPUTED
 
 # object_type de l'API -> libellé de utils.parser.PROPERTY_TYPES. Tout type
@@ -84,11 +85,13 @@ class FlatfoxScraper(BaseScraper):
             return None
 
         kind = _TYPES.get(object_type, "Local commercial")
+        headline = clean_text(item.get("description_title"))
         surface = item.get("surface_usable") or item.get("space_display") or item.get("surface_living")
-        surface = float(surface) if surface else None
+        # Lue avant le loyer : « 198 m² » n'est parfois que dans le titre, et sans
+        # elle un prix de 596 CHF/m²/an (9'834 par mois) passait pour inconnu.
+        surface = float(surface) if surface else self._surface_in_text(headline, item.get("description"))
         price, estimated = self._monthly_rent(item, surface)
         address = clean_text(item.get("public_address"))
-        headline = clean_text(item.get("description_title"))
 
         # La description complète n'est PAS mise dans text_blob : le filtre par
         # quartier cherche des sous-chaînes ("rive" est dans "arrive"), un
@@ -100,7 +103,11 @@ class FlatfoxScraper(BaseScraper):
 
         parts = [kind, f"{surface:g} m²" if surface else "", address, headline]
         if price:
-            parts.append(f"CHF {price}.-/mois" + (f" ({RENT_COMPUTED})" if estimated else ""))
+            charges = item.get("rent_charges") if item.get("rent_net") and item.get("price_unit") == "monthly" else None
+            parts.append(f"CHF {price}.-/mois" + (f" (+{int(charges)}.- charges)" if charges else "")
+                         + (f" ({RENT_COMPUTED})" if estimated else ""))
+        elif item.get("price_unit") == "yearlym2" and (item.get("price_display") or 0) >= 50:
+            parts.append(f"CHF {int(item['price_display'])}.-/m²/an")
         if found:
             parts.append("Mentionné : " + ", ".join(found))
         blob = clean_text(" · ".join(p for p in parts if p))
@@ -123,10 +130,26 @@ class FlatfoxScraper(BaseScraper):
         return listing
 
     @staticmethod
+    def _surface_in_text(headline: str, description: str | None) -> float | None:
+        """Titre d'abord ; sinon la description, si elle ne cite qu'une seule
+        surface (les dépôts de la SPG : « Dépôt de 106 m2 environ »)."""
+        found = parse_surface_m2(headline)
+        if found:
+            return found
+        sizes = {m.replace("'", "").replace("’", "") for m in re.findall(
+            r"(?<![\d.,'’])(\d[\d'’]*(?:[.,]\d+)?)\s*m\s?[2²](?!\s*/)", description or "")}
+        return float(sizes.pop().replace(",", ".")) if len(sizes) == 1 else None
+
+    @staticmethod
     def _monthly_rent(item: dict, surface: float | None) -> tuple[int | None, bool]:
         """Loyer mensuel en CHF, et True s'il est calculé depuis un prix au m²."""
         amount = item.get("price_display")
         unit = item.get("price_unit")
+        # price_display comprend les charges ; les autres sites donnent le loyer
+        # net. On compare la même chose (et les doublons se retrouvent).
+        net, gross = item.get("rent_net"), item.get("rent_gross")
+        if unit == "monthly" and net and gross and amount == gross and gross / 2 < net < gross:
+            amount = net
         if not amount or amount < 10:  # 0, 1... = "prix sur demande"
             return None, False
         if unit == "monthly":
@@ -134,12 +157,12 @@ class FlatfoxScraper(BaseScraper):
             # mensuel (ex. "450 CHF/mois" pour 570 m²). En dessous de
             # 2 CHF/m²/mois, aucun local genevois n'existe.
             if surface and surface >= 30 and 100 <= amount <= 2000 and amount / surface < 2:
-                return int(amount * surface / 12), True
+                return round(amount * surface / 12), True
             return int(amount), False
         if unit == "yearly":
-            return int(amount / 12), False
+            return (round(amount / 12), False) if amount >= 120 else (None, False)
         if unit == "yearlym2":
-            return (int(amount * surface / 12), True) if surface else (None, False)
+            return (round(amount * surface / 12), True) if surface else (None, False)
         if unit == "monthlym2":
-            return (int(amount * surface), True) if surface else (None, False)
+            return (round(amount * surface), True) if surface else (None, False)
         return None, False

@@ -154,7 +154,8 @@ class BaseScraper:
             surface_m2 = parse_surface_m2(combined)
         if surface_m2 is None:
             # Parfois seulement dans l'adresse : ".../depot-louer-env-45m2-...".
-            in_url = re.search(r"(?<!\d)(?<!\d-)(\d{2,4})-?m2(?!\d)", url or "")
+            # « m² » y devient « m » (".../arcades-renovees-217-m-ppe-...").
+            in_url = re.search(r"(?<![\d.])(?<!\d-)(\d{2,3})-?m2?(?![a-z0-9])", url or "")
             surface_m2 = float(in_url.group(1)) if in_url else None
         
         # Recalculer avec la surface si le premier essai a échoué

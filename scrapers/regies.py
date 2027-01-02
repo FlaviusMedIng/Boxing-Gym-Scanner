@@ -15,12 +15,12 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 from scrapers.base_scraper import BaseScraper
-from utils.parser import clean_text
+from utils.parser import clean_text, find_npa
 
 
 class RegieScraper(BaseScraper):
     card_selector = ""
-    max_details = 25
+    max_details = 40
 
     def _fetch_playwright(self, url: str) -> str:
         return self._fetch_requests(url)
@@ -54,34 +54,72 @@ class RegieScraper(BaseScraper):
         return listings
 
     def _locate(self, listings: list[dict]) -> None:
+        """Ouvre la fiche quand la liste ne donne pas l'adresse ou la surface."""
         criteria = self.config.get("criteria", {})
         budget = self.max_details
         for listing in listings:
-            if listing["district"] or not re.search(r"gen[eè]ve", listing.get("location_hint") or "", re.I):
+            in_geneva = re.search(r"gen[eè]ve", listing.get("location_hint") or "", re.I)
+            if not listing["district"] and (not in_geneva or find_npa(listing["location_hint"])):
                 continue
             price, surface = listing["price_chf"], listing["surface_m2"]
             if (price and price > criteria.get("max_rent_chf_month", 10**9)) or (
                 surface and surface < criteria.get("min_surface_m2", 0)
             ):
                 continue
-            listing["city_only"] = True
-            if budget <= 0:
+            listing["city_only"] = listing["district"] is None
+            if budget <= 0 or (listing["district"] and surface):
                 continue
             budget -= 1
             try:
                 time.sleep(self.delay_seconds)
-                address = self.find_address(self.fetch_html(listing["url"]))
+                html = self.fetch_html(listing["url"])
             except Exception as exc:
                 self.logger.warning("[%s] fiche illisible %s : %s", self.name, listing["url"], exc)
                 continue
-            if not address:
+            address, size = self.find_address(html), self.find_surface(html, surface)
+            if not address and size == surface:
                 continue
+            text = self.fix_text(listing["text_blob"], html)
+            # Un loyer calculé d'après la surface de la liste est à refaire.
+            computed = price and not re.search(r"mois|CHF [\d'’]+\.-(?! ?/)", text)
             located = self.make_listing(
-                url=listing["url"], title=listing["title"], text_blob=listing["text_blob"],
-                site=self.name, location_hint=address, price_chf=price, surface_m2=surface,
+                url=listing["url"], title=listing["title"], text_blob=text, site=self.name,
+                location_hint=address or listing["location_hint"],
+                price_chf=None if computed else price, surface_m2=size,
             )
             listing.update(located)
-            listing["city_only"] = located["district"] is None and not re.search(r"\b12\d\d\b", address)
+            listing["city_only"] = located["district"] is None and not find_npa(address)
+
+    # La fiche peut corriger la surface lue dans le titre de la liste.
+    trust_detail_surface = False
+
+    def find_surface(self, html: str, known: float | None) -> float | None:
+        """« Surface utile 64 m² », sinon la seule surface citée par la fiche."""
+        if known and not self.trust_detail_surface:
+            return known
+        text = self.detail_text(html)
+        m = re.search(r"Surface (?:utile|habitable)\s*:?\s*([\d'’]+(?:[.,]\d+)?)\s*m", text)
+        if m:
+            sizes = {m.group(1)}
+        elif known:
+            return known
+        else:
+            sizes = set(re.findall(r"(?<![\d.,'’])(\d[\d'’]*(?:[.,]\d+)?)\s*m\s?[2²](?!\s*/)", text))
+        value = float(re.sub(r"['’]", "", sizes.pop()).replace(",", ".")) if len(sizes) == 1 else None
+        return value or known
+
+    @staticmethod
+    def detail_text(html: str) -> str:
+        """Texte de la fiche, sans le menu ni les autres annonces proposées en bas."""
+        soup = BeautifulSoup(html, "html.parser")
+        for junk in soup.select("header,footer,nav,script,style"):
+            junk.decompose()
+        text = clean_text(soup.get_text(" ", strip=True))
+        return re.split(r"autres biens aux alentours|les biens aux alentours|pourraient aussi vous|biens similaires",
+                        text, flags=re.I)[0]
+
+    def fix_text(self, text: str, html: str) -> str:
+        return text
 
     @staticmethod
     def find_address(html: str) -> str | None:
@@ -91,7 +129,7 @@ class RegieScraper(BaseScraper):
         text = clean_text(soup.get_text(" ", strip=True))
         # L'adresse de l'agence elle-même (souvent "..., CP 1539, 1211 Genève 1").
         text = re.sub(r"\b1211 Gen[eè]ve(?: \d+)?", "", text)
-        street = r"((?:Rue|Avenue|Av\.|Boulevard|Bd|Route|Chemin|Ch\.|Place|Quai|Cours|Passage)\s[^:|]{2,45}?)"
+        street = r"((?i:Rue|Ruelle|Avenue|Av\.|Boulevard|Bd|Route|Chemin|Ch\.|Place|Quai|Cours|Passage|Promenade)\s[^:|]{2,45}?)"
         m = re.search(street + r",?\s*(?:-\s*)?Gen[eè]ve\s*,\s*(12\d\d)\b", text)
         if m:
             return f"{m.group(1)}, {m.group(2)} Genève"
@@ -132,6 +170,14 @@ class ComptoirScraper(RegieScraper):
         text = re.sub(r"(Ajouter aux|Retirer des) favoris|Découvrir", "", card.get_text(" ", strip=True))
         kind, town = (url.split("/location/")[-1].split("/") + ["", "", ""])[0:3:2]
         return {"text": f"{kind} {text}", "location_hint": "Genève" if town == "geneve-geneve" else town}
+
+
+    trust_detail_surface = True
+
+    def fix_text(self, text, html):
+        # « CHF 170.- / m² / an charges comprises » : la fiche détaille 129 + 41.
+        net = re.search(r"Loyer (CHF [\d'’]+\.- / m² / an) Charges", self.detail_text(html))
+        return re.sub(r"CHF [\d'’]+\.- / m² / an", net.group(1), text, count=1) if net else text
 
 
 class SpgScraper(RegieScraper):

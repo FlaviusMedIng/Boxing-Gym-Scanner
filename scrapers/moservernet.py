@@ -1,3 +1,5 @@
+import re
+
 from scrapers.base_scraper import BaseScraper
 from utils.parser import clean_text
 
@@ -38,6 +40,8 @@ class MoserVernetScraper(BaseScraper):
             url = self.absolutize(base_url, link.get("href"))
             blob = clean_text(card.get_text(" ", strip=True))
             title = clean_text(link.get_text(strip=True))
+            if re.search(r"\bLoué\b", blob):  # encore affiché, déjà loué
+                continue
 
             listings.append(
                 self.make_listing(

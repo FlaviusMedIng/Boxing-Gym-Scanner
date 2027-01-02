@@ -1,5 +1,5 @@
 from scrapers.base_scraper import BaseScraper
-from utils.parser import clean_text
+from utils.parser import clean_text, parse_surface_m2
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 import re, time
@@ -137,7 +137,5 @@ class PiletRenaudScraper(BaseScraper):
         return None
 
     def _parse_surface(self, text: str) -> float | None:
-        m = re.search(r"(\d{1,5}[\.,]?\d*)\s*m[²2]", text, re.I)
-        if m:
-            return float(m.group(1).replace(",", "."))
-        return None
+        # "environ 1'029m2" était lu 29 m² ; "CHF 384.-/m2/an" n'est pas une surface.
+        return parse_surface_m2(text)
