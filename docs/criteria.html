@@ -210,7 +210,7 @@ document.getElementById('f').addEventListener('submit', async (e) => {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
-      statusEl.textContent = 'Envoyé ! Les nouveaux critères seront actifs au prochain scan (~3h max).';
+      statusEl.textContent = 'Envoyé ! Les nouveaux critères seront actifs au prochain scan quotidien.';
       statusEl.className = 'ok';
     } else {
       statusEl.textContent = 'Erreur : ' + (data.error || res.statusText);
