@@ -8,7 +8,7 @@ Scanner gratuit hébergé sur GitHub Actions pour repérer des locaux commerciau
   et depuis le 2027-01-01 daudin.ch, comptoir-immo.ch, spg.ch, bory.ch,
   gerofinance.ch, gerances.ch, storabble.com, dreamo.ch, remicom.com,
   barnes-commercial.com, tournier.ch, regiebrun.ch, regisseurs.ch,
-  burger-sa.ch, et depuis le 2027-01-02 maison.work, zimmo.ch,
+  burger-sa.ch, et depuis le 2027-01-02 projekt-interim.com, codha.ch, getthekey.ch, maison.work, zimmo.ch,
   regimo-geneve.ch, plus neuf petites régies lues par deux lecteurs communs :
   fm-management, argecil, nsr-group, imro, besuchet, nestya, Régie du Mail,
   vpi-sa, regisseursduleman), avec

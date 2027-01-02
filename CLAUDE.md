@@ -223,6 +223,21 @@ descriptions are used for figures only, never stored. `regies_realforce` and
 `regies_immomig` are shared readers: one more agency on the same software is
 one more URL in config.yaml, and an agency that yields no card logs a warning.
 
+**`scrapers/regies4.py`** (2027-01-02), plain requests with the default
+`requests` user agent and a single try (never insist after a 429).
+`projekt_interim`: the list has 1493 objects for all of Switzerland, but its
+building filter (`window.FWP_JSON`, facet `object_property`) gives every address:
+we request only the Geneva buildings (`?_object_property=ids`, then `&_paged=2`),
+3 pages 30 s apart, no detail page. All or nothing: a missing page raises, or its
+premises would look let. Building ids differ between `/fr/louer/` and `/mieten/`.
+A lone object has no `role="article"`. `codha`: 2 cards per page, premises mixed
+with parkings, so parkings are dropped only after pagination; two possible rents
+(Versoix) means no rent. `getthekey`: the page gives the real links, the site's own
+`/data/annonces.json` gives the fields (`rent` is the rent, `price` of a "fonds" is
+the takeover price). That file also holds withdrawn listings (`published: false`):
+only those linked in the page are kept. Lease end, application deadline and
+takeover price go in the title, the only free text the page shows.
+
 **Reading rules (audit of 2027-01-02)**: `compute_monthly_rent` divides yearly
 amounts by 12. The postcode decides the district; without one, street and number
 do (`utils/rues_geneve.json`, 1047 streets, rebuilt by `scripts/build_streets.py`).
