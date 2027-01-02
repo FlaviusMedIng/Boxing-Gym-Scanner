@@ -186,6 +186,7 @@ sites:
   # robots.txt vérifié pour chacune, aucune protection anti-robot rencontrée.
   daudin:
     enabled: true
+    home: true  # ne répond pas aux serveurs de GitHub (2 passages de suite) : lu par scripts/collect_home.py
     start_urls: ["https://www.daudin.ch/a-louer/"]
   comptoir_immo:
     enabled: true
@@ -219,6 +220,7 @@ sites:
     max_pages: 40
   remicom:
     enabled: true
+    home: true  # ne répond pas aux serveurs de GitHub (2 passages de suite) : lu par scripts/collect_home.py
     start_urls: ["https://www.remicom.com/fr/liste-objets-location-locaux-commerciaux"]
   # Commerces à REPRENDRE (prix de reprise en plus du loyer), dont des studios
   # de sport. À activer seulement si Flavius et son père acceptent une reprise.

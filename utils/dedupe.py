@@ -49,7 +49,8 @@ def _facts(listing: dict) -> dict:
     return {"price": listing.get("price_chf"), "surface": listing.get("surface_m2"),
             "npa": find_npa(text, listing.get("url")), "street": street_key(listing),
             "district": listing.get("district"), "type": listing.get("property_type"),
-            "site": listing.get("site"), "title": _title_parts(listing)}
+            "site": listing.get("site"), "title": _title_parts(listing),
+            "words": _title_words(listing)}
 
 
 def _elsewhere(a: dict, b: dict) -> bool:
@@ -83,10 +84,28 @@ def _title_parts(listing: dict) -> set[str]:
     return {p for p in parts if len(p) >= 20 and not re.search(r"\b1[0-3]\d\d\b", p)}
 
 
+# Mots présents dans la moitié des titres : ils ne prouvent rien.
+_COMMON = {"geneve", "louer", "arcade", "arcades", "bureau", "bureaux", "depot", "depots", "local", "locaux",
+           "environ", "commercial", "commerciale", "commerciales", "surface", "remettre", "reprendre", "location",
+           "dans", "pour", "avec", "prix", "demande", "centre", "quartier", "chemin", "avenue", "boulevard", "route"}
+
+
+def _title_words(listing: dict) -> set[str]:
+    return set(re.findall(r"[a-z]{4,}", normalize(listing.get("title")))) - _COMMON
+
+
+def _same_words(a: dict, b: dict) -> bool:
+    """Titres presque pareils : immobilier.ch perd les accents et les petits mots
+    (« surface salle sport louer » pour « surface pour salle de sport à louer »)."""
+    shared = a["words"] & b["words"]
+    smaller = min(len(a["words"]), len(b["words"]))
+    return len(shared) >= 2 and len(shared) >= 0.75 * smaller
+
+
 def _same_ad(a: dict, b: dict) -> bool:
     """Le même titre d'annonce, mot pour mot, sur deux sites. L'un peut donner le
     loyer net, l'autre charges comprises, ou oublier le type du local."""
-    if a["site"] == b["site"] or not a["title"] & b["title"]:
+    if a["site"] == b["site"] or not (a["title"] & b["title"] or _same_words(a, b)):
         return False
     if not (a["surface"] and b["surface"] and abs(a["surface"] - b["surface"]) <= 1):
         return False

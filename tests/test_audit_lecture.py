@@ -331,3 +331,16 @@ def test_spg_address_in_lower_case():
     page = "<main>Prix sur demande Adresse {} Surface utile 147 m² Agence</main>"
     assert RegieScraper.find_address(page.format("rue de Moillebeau 58, Genève, 1209")) == "rue de Moillebeau 58, 1209 Genève"
     assert RegieScraper.find_address(page.format("rue de lyon 55 bis, Genève, 1203")) == "rue de lyon 55 bis, 1203 Genève"
+
+
+def test_same_ad_with_accents_and_small_words_lost():
+    from utils.dedupe import find_duplicates
+    def ad(id_, site, title, surface=250.0, price=None, npa="1202"):
+        return {"id": id_, "site": site, "title": title, "url": f"https://{site}.ch/{id_}", "surface_m2": surface,
+                "price_chf": price, "location_hint": f"{npa} Genève", "property_type": "arcade", "matches": True}
+    sport = ad("a", "immobilier_ch", "Geneve surface salle sport louer · 1202 Genève")
+    same = ad("b", "flatfox", "Arcade · 250 m² · 1202 Genève · GENÈVE : SURFACE POUR SALLE DE SPORT À LOUER")
+    assert len(find_duplicates([sport, same])) == 1
+    assert not find_duplicates([sport, ad("c", "flatfox", "Salle de sport à louer", surface=180.0)])
+    assert not find_duplicates([sport, ad("d", "flatfox", "Salle de sport à louer", npa="1205")])
+    assert not find_duplicates([sport, ad("e", "flatfox", "Grande arcade avec vitrine")])
