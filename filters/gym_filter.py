@@ -1,6 +1,10 @@
 from __future__ import annotations
 from utils.nature import is_not_a_room
-from utils.parser import extract_possible_changing_room, mentions_district
+from utils.parser import extract_possible_changing_room, find_districts, normalize
+
+# Moins de 5 CHF/m² par mois n'existe pas : un loyer de 50 CHF sans surface est
+# une cave de quelques m², pas un local assez grand.
+MIN_RENT_PER_M2_MONTH = 5
 
 def matches_criteria(listing: dict, config: dict) -> bool:
     criteria = config["criteria"]
@@ -21,6 +25,8 @@ def matches_criteria(listing: dict, config: dict) -> bool:
     if min_surface is not None and surface is not None:
         if surface < min_surface:
             return False
+    if min_surface and surface is None and price and price < min_surface * MIN_RENT_PER_M2_MONTH:
+        return False
 
     # --- Quartier ---
     combined = " ".join(filter(None, [
@@ -33,7 +39,9 @@ def matches_criteria(listing: dict, config: dict) -> bool:
     allowed_districts = criteria.get("allowed_districts", [])
     # city_only : en ville de Genève, sans quartier ni code postal publié.
     if allowed_districts and not listing.get("city_only"):
-        if not any(mentions_district(combined, x) for x in allowed_districts):
+        # Le code postal tranche : « proche de Carouge » à Lancy n'est pas à Carouge.
+        allowed = {normalize(x) for x in allowed_districts}
+        if not any(normalize(x) in allowed for x in find_districts(combined, listing.get("url"))):
             return False
 
     # --- Type de bien ---
