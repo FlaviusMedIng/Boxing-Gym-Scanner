@@ -217,6 +217,15 @@ a 10 s crawl delay (in config.yaml). Left out because robots.txt refuses
 Anthropic bots by name: bordier-schmidhauser.ch, privalia; refuses the search
 page: livit.
 
+**`scrapers/regies3.py`** (2027-01-02), plain requests. `maison_work` reads
+`script#__NEXT_DATA__` (`/_next/data/` is disallowed, the HTML pages are not);
+descriptions are used for figures only, never stored. `regies_realforce` and
+`regies_immomig` are shared readers: one more agency on the same software is
+one more URL in config.yaml, and an agency that yields no card logs a warning.
+Amounts marked "/an" are divided by 12 there, because
+`utils.parser.compute_monthly_rent` reads "CHF 24'000.-/an" as monthly.
+Access from GitHub's servers is not tested yet.
+
 **`scrapers/fti.py`, `scrapers/gim.py`**: static HTML fetched with `requests`
 (they override `_fetch_playwright`, since `use_playwright_for_dynamic_sites`
 turns Playwright on for everyone). FTI paginates with `?pg=N`. GIM parses its

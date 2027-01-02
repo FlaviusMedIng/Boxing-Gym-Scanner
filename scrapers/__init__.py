@@ -15,6 +15,7 @@ from scrapers.regies import (
     BoryScraper, ComptoirScraper, DaudinScraper, GerofinanceScraper, GpfScraper, SpgScraper, StorabbleScraper,
 )
 from scrapers.regies2 import SCRAPERS as REGIES2
+from scrapers.regies3 import SCRAPERS as REGIES3
 from scrapers.rosset import RossetScraper
 
 
@@ -41,6 +42,7 @@ def _mapping() -> dict:
         "gpf": GpfScraper,
         "storabble": StorabbleScraper,
         **REGIES2,
+        **REGIES3,
     }
 
 

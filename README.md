@@ -8,7 +8,10 @@ Scanner gratuit hébergé sur GitHub Actions pour repérer des locaux commerciau
   et depuis le 2027-01-01 daudin.ch, comptoir-immo.ch, spg.ch, bory.ch,
   gerofinance.ch, gerances.ch, storabble.com, dreamo.ch, remicom.com,
   barnes-commercial.com, tournier.ch, regiebrun.ch, regisseurs.ch,
-  burger-sa.ch), avec
+  burger-sa.ch, et depuis le 2027-01-02 maison.work, zimmo.ch,
+  regimo-geneve.ch, plus neuf petites régies lues par deux lecteurs communs :
+  fm-management, argecil, nsr-group, imro, besuchet, nestya, Régie du Mail,
+  vpi-sa, regisseursduleman), avec
   une couverture explicite des arcades ET des dépôts (naef, moservernet,
   pilet-renaud ont chacun une catégorie dépôt séparée en plus de leur
   catégorie commerciale/bureaux)
@@ -130,6 +133,15 @@ redéployer ailleurs ou en cas de recréation du Worker :
   sbb-immobilien.ch (aucun local à Genève) ; icasa.ch (surtout des bureaux de
   quelques m²) ; cogerim.ch, regieducentre.ch et verbel.ch (presque que des
   logements) ; brolliet.ch et domicim.ch redirigent vers vimova.ch (reCAPTCHA).
+- **Vus le 2027-01-02, robots.txt refuse les robots d'Anthropic** :
+  grange.ch, realys.ch, integrali-gs.com, milleniumproperties.ch, foound.ch,
+  gopopup.com, joomil.ch, trovit.ch, patrimonium.ch, ecoparc.ch et les sites
+  des communes d'Onex, Chêne-Bourg, Versoix et Bernex.
+- **Vus le 2027-01-02, lisibles mais sans intérêt** : melcarne.ch (66 locaux,
+  hors budget), bdd.ch, progrimm.com, bersiersa.ch, psp.info, mobimo, hiag,
+  intershop ; spgpartner.ch et naef-commercial.ch (déjà lus ailleurs).
+- **rez-actifs.ch** (arcades associatives, APRÈS-GE) : peu d'annonces,
+  s'inscrire à leur newsletter plutôt que de scraper.
 - **riviera-address.com** : agences de Monaco et de la Côte d'Azur, aucun
   rapport avec Genève. **swissgroupinvest.com** : le domaine n'existe plus.
 - **wincasa.ch** : même situation, widget de recherche externe.

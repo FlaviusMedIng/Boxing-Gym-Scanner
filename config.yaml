@@ -251,6 +251,40 @@ sites:
     enabled: true
     start_urls: ["https://www.burger-sa.ch/fr/louer"]
 
+  # Ajoutés le 2027-01-02 (scrapers/regies3.py), robots.txt vérifié pour chacun.
+  # Portail suisse des surfaces commerciales : 484 annonces à Genève et Carouge.
+  maison_work:
+    enabled: true
+    start_urls:
+      - "https://www.maison.work/fr/ch/louer/geneve"
+      - "https://www.maison.work/fr/ch/louer/carouge"
+  # Petites régies équipées du même logiciel : une adresse chacune.
+  # robots.txt : Crawl-delay 10 pour la plupart.
+  regies_realforce:
+    enabled: true
+    crawl_delay_seconds: 10
+    start_urls:
+      - "https://fm-management.ch/rental-listings/"
+      - "https://argecil.ch/achats-locations/"
+      - "https://www.nsr-group.ch/louer/"
+      - "https://imro.ch/louer/"
+      - "https://besuchet.ch/rental-listings/"
+      - "https://nestya.ch/louer/"
+  regies_immomig:
+    enabled: true
+    start_urls:
+      - "https://regiedumail.immomigsa.ch/fr/objects-rent"  # Régie du Mail
+      - "https://www.vpi-sa.ch/a-louer"
+      - "https://www.regisseursduleman.ch/a-louer"
+      # melcarne.ch marche aussi (66 locaux), mais rien dans le budget : bureaux de
+      # prestige, 15 « sur demande » qui passeraient le filtre faute de loyer connu.
+  zimmermann:
+    enabled: true
+    start_urls: ["https://zimmo.ch/rent.html?search-state-ge=on"]
+  regimo:
+    enabled: true
+    start_urls: ["https://regimo-geneve.ch/louer/acheter"]
+
 output:
   sqlite_path: "data/listings.db"
   excel_path: "data/listings.xlsx"
