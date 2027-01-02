@@ -16,6 +16,7 @@ from scrapers.regies import (
 )
 from scrapers.regies2 import SCRAPERS as REGIES2
 from scrapers.regies3 import SCRAPERS as REGIES3
+from scrapers.regies4 import SCRAPERS as REGIES4
 from scrapers.rosset import RossetScraper
 
 
@@ -43,6 +44,7 @@ def _mapping() -> dict:
         "storabble": StorabbleScraper,
         **REGIES2,
         **REGIES3,
+        **REGIES4,
     }
 
 

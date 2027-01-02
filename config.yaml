@@ -287,6 +287,26 @@ sites:
     enabled: true
     start_urls: ["https://regimo-geneve.ch/louer/acheter"]
 
+  # Ajoutés le 2027-01-02 (scrapers/regies4.py), robots.txt vérifié pour chacun.
+  # Occupation temporaire : 3 immeubles dans le canton, dont Carouge (bail
+  # jusqu'au 31.12.2027). Répond vite 429 : 3 pages seulement, longues pauses.
+  projekt_interim:
+    enabled: true
+    crawl_delay_seconds: 30
+    max_pages: 6
+    start_urls: ["https://projekt-interim.com/fr/louer/"]
+  # Coopérative d'habitation : arcades ouvertes au public, à petit loyer.
+  codha:
+    enabled: true
+    crawl_delay_seconds: 5
+    max_pages: 20
+    start_urls: ["https://www.codha.ch/fr/a-louer"]
+  # Courtier genevois : locaux, reprises de bail et fonds de commerce.
+  getthekey:
+    enabled: true
+    crawl_delay_seconds: 5
+    start_urls: ["https://getthekey.ch/annonces.html"]
+
 output:
   sqlite_path: "data/listings.db"
   excel_path: "data/listings.xlsx"
