@@ -16,6 +16,12 @@ class Database:
         "last_changed_at", "content_hash",
     }
 
+    # À augmenter quand une correction de lecture change beaucoup de loyers : au
+    # premier passage suivant, le prix corrigé remplace l'ancien dans
+    # l'historique au lieu de s'y ajouter, sinon la page annoncerait une fausse
+    # « baisse de prix ». 1 = loyers flatfox sans les charges (2027-01-02).
+    READING_VERSION = 1
+
     def init_db(self) -> None:
         self.conn.execute('''
             CREATE TABLE IF NOT EXISTS listings (
@@ -76,6 +82,7 @@ class Database:
                 kept_id    TEXT NOT NULL
             )
         ''')
+        self._correcting = self.conn.execute("PRAGMA user_version").fetchone()[0] < self.READING_VERSION
         self.conn.commit()
 
     def matching_ids(self) -> set[str]:
@@ -175,7 +182,13 @@ class Database:
             # par un texte/statut different) -- comparaison directe, price_chf
             # etant un entier ou None des deux cotes.
             if listing.get("price_chf") != row["price_chf"]:
-                self._record_price(listing["id"], listing.get("price_chf"))
+                if self._correcting:
+                    self.conn.execute(
+                        "UPDATE price_history SET price_chf=? WHERE id="
+                        "(SELECT MAX(id) FROM price_history WHERE listing_id=?)",
+                        (listing.get("price_chf"), listing["id"]))
+                else:
+                    self._record_price(listing["id"], listing.get("price_chf"))
 
             self.conn.execute('''
                 UPDATE listings SET
@@ -200,8 +213,9 @@ class Database:
             return "changed"
 
         self.conn.execute(
-            "UPDATE listings SET last_seen_at=CURRENT_TIMESTAMP, status='active' WHERE id=?",
-            (listing["id"],)
+            # Le texte porte les notes (« Loyer calculé », charges) : toujours à jour.
+            "UPDATE listings SET last_seen_at=CURRENT_TIMESTAMP, status='active', text_blob=?, location_hint=? WHERE id=?",
+            (listing.get("text_blob"), listing.get("location_hint"), listing["id"])
         )
         self.conn.commit()
         return "unchanged"
@@ -255,6 +269,9 @@ class Database:
         self.conn.executemany(
             "UPDATE listings SET status='removed', last_changed_at=CURRENT_TIMESTAMP WHERE id=?", gone
         )
+        # Fin du passage : la relecture des prix est terminée.
+        self.conn.execute(f"PRAGMA user_version = {self.READING_VERSION}")
+        self._correcting = False
         self.conn.commit()
 
     def purge_removed(self, days: int = 30) -> int:
