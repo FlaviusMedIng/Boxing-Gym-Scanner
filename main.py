@@ -93,7 +93,10 @@ def main() -> int:
             elif change_type == "changed":
                 changed_listings.append(listing)
 
-    db.mark_missing_as_removed(seen_ids, {site for site, n in counts.items() if n == 0})
+    partial = db.incomplete_sites(counts)
+    for site in sorted(partial):
+        logger.warning("Lecture incomplète : %s (%s annonces)", site, counts[site])
+    db.mark_missing_as_removed(seen_ids, partial)
     db.save_duplicates(duplicates)
     logger.info("Annonces retirées effacées de la base : %s", db.purge_removed())
 

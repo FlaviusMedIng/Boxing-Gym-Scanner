@@ -31,3 +31,13 @@ def test_old_removed_listings_are_deleted_and_never_shown(tmp_path):
     assert list(db.dataframe()["id"]) == ["en_ligne"]
     assert db.purge_removed() == 1
     assert {r[0] for r in db.conn.execute("SELECT id FROM listings")} == {"en_ligne", "retiree_hier"}
+
+
+def test_a_reading_cut_in_half_is_not_an_emptied_site(tmp_path):
+    db = Database(str(tmp_path / "t.db"))
+    db.init_db()
+    for i in range(20):
+        db.upsert_listing(listing(f"grand{i}", "grand"))
+    db.upsert_listing(listing("petit0", "petit"))
+    assert db.incomplete_sites({"grand": 9, "petit": 1, "muet": 0}) == {"grand", "muet"}
+    assert db.incomplete_sites({"grand": 10, "petit": 1}) == set()

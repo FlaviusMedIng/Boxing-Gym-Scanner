@@ -20,7 +20,8 @@ from utils.parser import find_npa, normalize
 
 # Pour des annonces toutes nouvelles : le site au texte le plus lisible d'abord.
 SITE_PRIORITY = ["gim", "fti", "daudin", "comptoir_immo", "spg", "bory", "gerofinance", "gpf",
-                 "flatfox", "naef", "moservernet", "rosset", "pilet_renaud", "immobilier_ch", "storabble"]
+                 "regimo", "zimmermann", "regies_realforce", "regies_immomig",
+                 "flatfox", "naef", "moservernet", "rosset", "pilet_renaud", "immobilier_ch", "maison_work", "storabble"]
 
 _STREET = re.compile(
     r"\b(rue|avenue|av|boulevard|bd|route|rte|chemin|ch(?=\.)|place|pl|quai|cours|passage|promenade)\b\.?\s+"

@@ -206,7 +206,7 @@ site says so.
 regisseurs.ch (unreachable). Marked `home: true`: `scripts/collect_home.py` reads
 them from a PC in Geneva and uploads `data/home_sources.json` through `gh api`;
 the GitHub run then reads that file (`scrapers/home.py`, refused after 7 days).
-No proxy. A source that returns 0 keeps its listings active for 3 days
+No proxy. A source that returns 0, or under half of its active listings, keeps its listings active for 3 days
 (`mark_missing_as_removed`). A full run takes about 20 minutes.
 
 **`scrapers/regies2.py`** (dreamo, remicom, barnes, tournier, regiebrun,
@@ -222,9 +222,13 @@ page: livit.
 descriptions are used for figures only, never stored. `regies_realforce` and
 `regies_immomig` are shared readers: one more agency on the same software is
 one more URL in config.yaml, and an agency that yields no card logs a warning.
-Amounts marked "/an" are divided by 12 there, because
-`utils.parser.compute_monthly_rent` reads "CHF 24'000.-/an" as monthly.
-Access from GitHub's servers is not tested yet.
+
+**Reading rules (audit of 2027-01-02)**: `compute_monthly_rent` divides yearly
+amounts by 12. The postcode decides the district; without one, street and number
+do (`utils/rues_geneve.json`, 1047 streets, rebuilt by `scripts/build_streets.py`).
+Raise `READING_VERSION` in `storage/database.py` when a reading fix changes prices,
+so that the next run rewrites history instead of announcing a "price drop".
+Real misread texts live in `tests/test_audit_lecture.py`.
 
 **`scrapers/fti.py`, `scrapers/gim.py`**: static HTML fetched with `requests`
 (they override `_fetch_playwright`, since `use_playwright_for_dynamic_sites`

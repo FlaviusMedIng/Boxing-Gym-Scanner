@@ -255,10 +255,22 @@ class Database:
         ).fetchall()
         return [dict(r) for r in rows]
 
+    def incomplete_sites(self, counts: dict[str, int]) -> set[str]:
+        """Sites muets, ou qui ont rendu moins de la moitié de leurs annonces actives.
+
+        Une coupure au milieu d'une lecture ressemble à un site qui se vide :
+        on attend alors 3 jours avant de retirer ses annonces.
+        """
+        active = dict(self.conn.execute(
+            "SELECT site, COUNT(*) FROM listings WHERE status='active' AND last_seen_at >= datetime('now', '-3 days') "
+            "GROUP BY site"
+        ).fetchall())
+        return {site for site, n in counts.items() if n == 0 or (active.get(site, 0) >= 8 and n * 2 < active[site])}
+
     def mark_missing_as_removed(self, current_ids: set[str], failed_sites: set[str] = frozenset()) -> None:
         """Marque comme supprimées les annonces absentes de ce passage.
 
-        Un site de `failed_sites` n'a rien renvoyé : en panne plutôt que vide.
+        Un site de `failed_sites` n'a rien renvoyé, ou presque : en panne plutôt que vide.
         Ses annonces restent actives 3 jours, sinon une panne d'un soir les
         ferait disparaître puis revenir.
         """
